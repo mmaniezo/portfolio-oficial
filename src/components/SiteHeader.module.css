@@ -1,0 +1,43 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--gutter);
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transition:
+    transform 0.35s ease,
+    opacity 0.25s ease;
+}
+
+.header[data-hidden] {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.header a {
+  pointer-events: auto;
+}
+
+.mark {
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, var(--space-md));
+  font-size: 0.9375rem;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}

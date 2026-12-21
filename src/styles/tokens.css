@@ -1,0 +1,20 @@
+/* Identidade do portfólio: uma moldura discreta em volta dos projetos.
+   Cada projeto traz as próprias cores e fontes (veja src/projects/<slug>/meta.ts). */
+:root {
+  --paper: #ecedef;
+  --ink: #15171b;
+  --graphite: #5d626b;
+  --rule: #c9ccd1;
+  /* Vermelho do perfil do GitHub do Rafael: só em detalhes. */
+  --signal: #f70000;
+
+  --font-frame: 'Archivo Variable', system-ui, sans-serif;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}

@@ -1,0 +1,13 @@
+.link {
+  display: inline-block;
+  font-family: var(--font-frame);
+  font-size: 0.9375rem;
+  opacity: 0.75;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.2s ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  opacity: 1;
+}

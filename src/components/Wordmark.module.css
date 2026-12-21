@@ -1,0 +1,10 @@
+.wordmark {
+  font-family: var(--p-font);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--p-fg);
+}
+
+.lead {
+  color: var(--p-accent);
+}
