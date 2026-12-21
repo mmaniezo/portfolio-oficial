@@ -1,3 +1,4 @@
+import { seaConnect } from './seaconnect'
 import { hitrace } from './hitrace'
 import { vibranium } from './vibranium'
 import { ecoAlert } from './ecoalert'
@@ -13,6 +14,7 @@ import type { Project, ProjectMeta } from './types'
  * Cada projeto mora na própria pasta (veja src/projects/_template).
  */
 export const projects: Project[] = [
+  seaConnect,
   hitrace,
   vibranium,
   ecoAlert,

@@ -1,0 +1,154 @@
+/* A bancada da boia no marinho da landing: controles de um lado, display do outro. */
+.boia {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  background: var(--marinho);
+  color: var(--branco);
+}
+
+.head p {
+  color: var(--nevoa);
+}
+
+.bancada {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) minmax(15rem, 24rem);
+  justify-content: space-between;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.controles {
+  display: grid;
+  min-width: 0;
+}
+
+.atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.atalhos button {
+  flex: 1 1 12rem;
+}
+
+.nota {
+  max-width: 36rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 0.9375rem;
+  color: var(--nevoa);
+  text-wrap: pretty;
+}
+
+.nota code,
+.ciclo code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  color: var(--ciano);
+}
+
+/* O display acompanha quem rola pelos controles. */
+.display {
+  position: sticky;
+  top: 1.5rem;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* A placa tem 272×392: a largura também respeita a altura da tela, para caber inteira presa. */
+.moldura {
+  width: min(100%, (100svh - 8rem) * 0.69);
+}
+
+/* O ciclo de 2 s: uma linha fina que enche e recomeça a cada redesenho. */
+.ciclo {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--nevoa);
+  text-align: center;
+}
+
+.barra {
+  display: block;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  overflow: hidden;
+}
+
+.enche {
+  display: block;
+  height: 100%;
+  background: var(--ciano);
+  transform-origin: left;
+  animation-name: enche;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes enche {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/*
+ * Uma coluna: o display vem antes dos controles, menor, e fica preso no topo enquanto a
+ * pessoa mexe neles (com fundo, para os controles passarem por baixo).
+ */
+@media (max-width: 52rem) {
+  .bancada {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .display {
+    order: -1;
+    top: 0;
+    z-index: 2;
+    margin-inline: calc(var(--edge) * -1);
+    padding: 0.75rem var(--edge) 0.9rem;
+    background: var(--marinho);
+    box-shadow: 0 0.75rem 1rem -0.75rem rgb(0 0 0 / 0.6);
+  }
+
+  .moldura {
+    width: min(15rem, 46vw);
+  }
+
+  .ciclo {
+    max-width: 20rem;
+  }
+}
+
+/* Tela baixa (zoom alto): nada preso, tudo flui. */
+@media (max-height: 30rem) {
+  .display {
+    position: static;
+    box-shadow: none;
+  }
+
+  .moldura {
+    width: min(100%, 15rem, (100svh - 2rem) * 0.69);
+  }
+}
+
+/* Celular baixo ou deitado: o display preso tomaria a tela; ele fica no lugar. */
+@media (max-width: 52rem) and (max-height: 40rem) {
+  .display {
+    position: static;
+    box-shadow: none;
+  }
+}

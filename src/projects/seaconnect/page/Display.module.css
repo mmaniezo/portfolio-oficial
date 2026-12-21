@@ -1,0 +1,21 @@
+.placa {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1.25rem 1.5rem rgb(0 0 0 / 0.45));
+}
+
+.nomePlaca {
+  fill: #ffffff;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Fonte fixa e sem ligaduras: cada caractere ocupa a mesma coluna da fonte do display. */
+.texto {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-variant-ligatures: none;
+  white-space: pre;
+}

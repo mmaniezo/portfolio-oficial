@@ -1,0 +1,98 @@
+/* O marinho do rodapé da landing, com o ciano nos detalhes. */
+.fim {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  background: var(--marinho);
+  color: var(--branco);
+}
+
+.topo {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+.simbolo {
+  width: auto;
+  height: clamp(3.5rem, 2.8rem + 2vw, 5rem);
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.bloco {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ciano);
+}
+
+.h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ciano);
+}
+
+.pessoas {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.1875rem;
+}
+
+.turma {
+  font-size: 0.9375rem;
+  color: var(--nevoa);
+}
+
+.links {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.links a {
+  justify-self: start;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.links a:hover {
+  color: var(--ciano);
+  text-decoration-thickness: 2px;
+}
+
+.dono {
+  font-size: 0.9375rem;
+  color: var(--nevoa);
+}
+
+.pager {
+  padding-top: 2rem;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+@media (max-width: 44rem) {
+  .colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

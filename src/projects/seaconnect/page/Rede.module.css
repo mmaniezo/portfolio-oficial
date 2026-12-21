@@ -1,0 +1,152 @@
+/* O azul #0262B1 da landing, com o terminal no preto #171717 dela. */
+.rede {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  background: var(--azul);
+  color: var(--branco);
+}
+
+.texto {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.texto > p {
+  margin-top: 0;
+}
+
+.texto .citacao {
+  max-width: 30rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--ciano);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.nota {
+  max-width: 30rem;
+  font-size: 0.9375rem;
+  color: var(--nevoa-azul);
+  text-wrap: pretty;
+}
+
+.janela {
+  min-width: 0;
+  border-radius: 0.75rem;
+  background: var(--preto);
+  overflow: hidden;
+  box-shadow: 0 1.75rem 3rem -1.75rem rgb(0 15 59 / 0.8);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0.9rem;
+  background: #262626;
+}
+
+.bolinhas {
+  display: flex;
+  flex: none;
+  gap: 0.35rem;
+}
+
+.bolinhas span {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #4a4a4a;
+}
+
+.arquivo {
+  min-width: 0;
+  font-size: 0.8125rem;
+  color: #c4c4c4;
+}
+
+/* Abas como as de um editor: a ativa tem a linha ciano embaixo e o texto mais forte. */
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #333333;
+}
+
+.aba {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #bdbdbd;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aba:hover {
+  color: var(--branco);
+}
+
+.aba[aria-selected='true'] {
+  border-bottom-color: var(--ciano);
+  color: var(--branco);
+}
+
+.aba:focus-visible {
+  outline-offset: -3px;
+}
+
+.painel {
+  padding: 1rem clamp(1rem, 2.5vw, 1.5rem) 1.25rem;
+}
+
+.painel:focus-visible {
+  outline-offset: -3px;
+}
+
+.resumo {
+  margin-bottom: 0.9rem;
+  color: #d4d4d4;
+  font-size: 0.9375rem;
+}
+
+/* Quebra as linhas longas: nada passa da janela no celular. */
+.terminal {
+  margin: 0;
+  font-size: clamp(0.78rem, 0.74rem + 0.2vw, 0.9rem);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #e5e5e5;
+}
+
+.saida {
+  color: #e5e5e5;
+}
+
+/* O que a pessoa digita, depois do "-> " que o código põe em cada input. */
+.entrada {
+  color: var(--ciano);
+  font-weight: 700;
+}
+
+.seta {
+  color: #8a8a8a;
+  font-weight: 400;
+}
+
+.omitido {
+  color: #9a9a9a;
+  font-style: italic;
+}
+
+@media (max-width: 56rem) {
+  .rede {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

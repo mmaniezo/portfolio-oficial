@@ -1,0 +1,129 @@
+/* O claro da landing, com os prints escuros do Wokwi em molduras finas. */
+.circuito {
+  --foco: var(--azul);
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-areas:
+    'texto placa'
+    'real editor';
+  align-items: start;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  background: var(--claro);
+  color: var(--tinta);
+}
+
+.texto {
+  grid-area: texto;
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.lead {
+  margin-top: 0;
+  color: var(--tinta-2);
+}
+
+/* As peças do README, com a quantidade grande no azul. */
+.pecas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: 0.5rem 1.25rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pecas li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid #d5d9e2;
+  line-height: 1.3;
+}
+
+.qtd {
+  flex: none;
+  min-width: 1.6rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--azul);
+  font-variant-numeric: tabular-nums;
+}
+
+.placa,
+.editor,
+.real {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.placa {
+  grid-area: placa;
+}
+
+/* O print do circuito tem 737 px de largura: até 1,25× ele continua nítido. */
+.placa img {
+  justify-self: end;
+  max-width: 921px;
+}
+
+.editor {
+  grid-area: editor;
+}
+
+/* O print do circuito e o do editor: largura toda da coluna, cantos e sombra leves. */
+.placa img,
+.editor img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+  box-shadow:
+    0 0 0 1px #c9ced8,
+    0 1.25rem 2.5rem -1.5rem rgb(0 15 59 / 0.45);
+}
+
+/* O display real tem 246×351: no máximo 1,5× (369 px) para não borrar. */
+.real {
+  grid-area: real;
+  justify-items: center;
+  text-align: center;
+}
+
+.real img {
+  width: min(100%, 15rem);
+  height: auto;
+  border-radius: 0.3rem;
+  box-shadow: 0 1rem 2rem -1rem rgb(0 15 59 / 0.5);
+}
+
+.legenda,
+.editor figcaption,
+.real figcaption {
+  color: var(--tinta-2);
+}
+
+/* Telas largas: o circuito ganha mais espaço e o display real fica ao lado do editor. */
+@media (min-width: 64rem) {
+  .circuito {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.55fr);
+    grid-template-areas:
+      'texto placa placa'
+      'editor editor real';
+  }
+}
+
+@media (max-width: 52rem) {
+  .circuito {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'texto'
+      'placa'
+      'real'
+      'editor';
+  }
+}

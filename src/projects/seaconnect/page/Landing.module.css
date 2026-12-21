@@ -1,0 +1,147 @@
+.landing {
+  --foco: var(--azul);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  background: var(--claro);
+  color: var(--tinta);
+}
+
+.texto {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.lead {
+  margin-top: 0;
+  color: var(--tinta-2);
+}
+
+.h3 {
+  margin-top: 0.5rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Os seis benefícios, curtos, com um traço azul no lugar do marcador. */
+.beneficios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0.4rem 1.5rem;
+  width: 100%;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.beneficios li {
+  position: relative;
+  padding-left: 1.1rem;
+  line-height: 1.4;
+}
+
+.beneficios li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.55rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--azul);
+}
+
+/* Janela de navegador com a barra no marinho do menu da landing. */
+.janela {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--marinho);
+}
+
+.bolinhas {
+  display: flex;
+  flex: none;
+  gap: 0.3rem;
+}
+
+.bolinhas span {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #3a4a78;
+}
+
+.endereco {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  color: var(--nevoa);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Em tela estreita, a barra mostra só o domínio, como os navegadores de celular fazem. */
+@media (max-width: 40rem) {
+  .caminho {
+    display: none;
+  }
+}
+
+/* A tela rola por dentro; a altura acompanha a da janela do navegador. */
+.tela {
+  height: clamp(22rem, 72svh, 44rem);
+  margin-top: -0.6rem;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: var(--marinho);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow:
+    0 0 0 1px #c9ced8,
+    0 1.5rem 3rem -1.75rem rgb(0 15 59 / 0.55);
+}
+
+.tela:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+.tela img {
+  width: 100%;
+  height: auto;
+}
+
+.dica {
+  font-size: 0.875rem;
+  color: var(--tinta-2);
+}
+
+@media (max-width: 56rem) {
+  .landing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tela baixa (zoom alto): a janela fica mais curta, para caber com a barra. */
+@media (max-height: 30rem) {
+  .tela {
+    height: 70svh;
+  }
+}

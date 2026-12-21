@@ -1,0 +1,96 @@
+.problema {
+  --foco: var(--azul);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-top: calc(var(--pad-y) * 0.7);
+  background: var(--claro);
+  color: var(--tinta);
+}
+
+.texto {
+  min-width: 0;
+}
+
+.lead {
+  color: var(--tinta-2);
+}
+
+/* O número grande no azul da landing, com a frase ao lado. */
+.numero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25rem;
+  row-gap: 0.25rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--azul);
+}
+
+.pct {
+  font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--azul);
+  font-variant-numeric: tabular-nums;
+}
+
+.pessoas {
+  max-width: 17rem;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.fonte {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--tinta-2);
+}
+
+.publico {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  color: var(--tinta-2);
+  text-wrap: pretty;
+}
+
+.publico strong {
+  color: var(--tinta);
+}
+
+/* O mapa tem fundo transparente: fica direto no claro, alto mas sem passar da tela. */
+.mapa {
+  justify-self: center;
+  width: min(100%, 26rem);
+}
+
+.mapa img {
+  width: 100%;
+  height: auto;
+  max-height: 80svh;
+  object-fit: contain;
+}
+
+@media (max-width: 52rem) {
+  .problema {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mapa {
+    width: min(80%, 20rem);
+  }
+}
+
+@media (max-height: 30rem) {
+  .mapa img {
+    max-height: none;
+  }
+}
