@@ -1,0 +1,92 @@
+/*
+ * As entregas no cinza claro, desenhadas como os boxes de um grid de largada: a linha em
+ * cima e do lado, e as colunas desencontradas.
+ */
+.entregas {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  background: var(--cinza-claro);
+}
+
+.cabeca {
+  min-width: 0;
+}
+
+.cabeca p {
+  color: var(--tinta-2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem clamp(1.5rem, 5vw, 5rem);
+  max-width: 64rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A coluna da direita larga meio box atrás, como no grid. */
+.box:nth-child(even) {
+  transform: translateY(55%);
+}
+
+.box {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 4px solid var(--preto);
+  border-left: 4px solid var(--preto);
+  background: var(--branco);
+}
+
+/* O último é o app que foi ao ar: box azul. */
+.box:last-child {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: var(--branco);
+}
+
+.disciplina {
+  font-family: var(--titulo);
+  font-size: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.box p {
+  color: var(--tinta-2);
+}
+
+.box:last-child p {
+  color: var(--claro-2);
+}
+
+.repo {
+  width: fit-content;
+  max-width: 100%;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--azul);
+}
+
+.box:last-child .repo {
+  color: var(--amarelo);
+}
+
+.box:last-child .repo:focus-visible {
+  outline-color: var(--amarelo);
+}
+
+@media (max-width: 40rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .box:nth-child(even) {
+    transform: none;
+    margin-left: 1.5rem;
+  }
+}

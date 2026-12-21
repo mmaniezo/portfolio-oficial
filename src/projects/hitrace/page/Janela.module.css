@@ -1,0 +1,66 @@
+/* Moldura de navegador discreta: uma barra fina e o print embaixo. */
+.janela {
+  overflow: hidden;
+  border: 1px solid rgb(32 32 32 / 0.25);
+  border-radius: 0.625rem;
+  background: var(--branco);
+  box-shadow: 0 1.5rem 3rem -1.25rem rgb(10 20 90 / 0.45);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--cinza);
+  background: var(--cinza-claro);
+}
+
+.bolinhas {
+  display: flex;
+  flex: none;
+  gap: 0.3rem;
+}
+
+.bolinhas span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #b9b9b9;
+}
+
+.endereco {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.1rem 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--branco);
+  color: var(--tinta-2);
+  font-family: var(--texto);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.janela img {
+  width: 100%;
+  height: auto;
+}
+
+/*
+ * Recorte de um pedaço do print. As margens em % são sobre a largura da caixa, então o
+ * recorte acompanha qualquer tamanho de tela.
+ */
+.recorte {
+  aspect-ratio: var(--rl) / var(--ra);
+  overflow: hidden;
+}
+
+.recorte img {
+  display: block;
+  width: calc(100% * var(--l) / var(--rl));
+  max-width: none;
+  margin-left: calc(-100% * var(--rx) / var(--rl));
+  margin-top: calc(-100% * var(--ry) / var(--rl));
+}

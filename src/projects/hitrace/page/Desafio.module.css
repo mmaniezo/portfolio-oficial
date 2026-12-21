@@ -1,0 +1,71 @@
+/* O desafio no branco da área de conteúdo do app; a proposta no cinza do menu lateral. */
+.desafio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  background: var(--branco);
+}
+
+.texto {
+  min-width: 0;
+}
+
+.texto p {
+  color: var(--tinta-2);
+}
+
+/* O menu lateral do app: cinza, com as barras azuis; a amarela é o PRO, aqui o fantasy. */
+.menu {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 0.75rem;
+  background: var(--cinza);
+}
+
+.menuTitulo {
+  margin-bottom: 1rem;
+  font-weight: 700;
+  color: var(--preto);
+}
+
+.itens {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.itens li {
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.375rem;
+  background: var(--azul);
+  color: var(--branco);
+  text-align: center;
+}
+
+.itens .diferencial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 0.6rem;
+  margin-top: 0.6rem;
+  padding-block: 0.7rem;
+  background: var(--amarelo);
+  color: var(--preto);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.nota {
+  font-weight: 400;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 52rem) {
+  .desafio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

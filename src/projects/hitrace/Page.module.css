@@ -1,0 +1,46 @@
+/*
+ * Página do HitRace com a cara do próprio app (Leandrns/hitrace_formula-e):
+ * o azul #0E29B4 do cabeçalho e dos botões, o amarelo #EBC417 do PRO (com o âmbar #AD8E00 do
+ * degradê dos botões), o ciano #46DEFF de detalhe, os cinzas #D9D9D9 / #F1F1F1 do menu lateral
+ * e dos cartões e o preto #202020 do rodapé. Michroma nos títulos e Mina no texto, como no app.
+ * O traço inclinado (skew) vem do logo, um itálico pesado.
+ */
+
+.page {
+  --azul: #0e29b4;
+  --azul-2: #0b218f;
+  --amarelo: #ebc417;
+  --ambar: #ad8e00;
+  --ciano: #46deff;
+  --cinza: #d9d9d9;
+  --cinza-claro: #f1f1f1;
+  --cinza-escuro: #636363;
+  --preto: #202020;
+  --branco: #ffffff;
+  /* Texto de apoio sobre claro (> 8:1) e sobre azul/preto (> 7:1). */
+  --tinta-2: #444444;
+  --claro-2: rgb(255 255 255 / 0.82);
+
+  --titulo: 'Michroma', system-ui, sans-serif;
+  --texto: 'Mina', system-ui, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Grade */
+  --wrap: 80rem;
+  --edge: max(var(--gutter), (100% - var(--wrap)) / 2);
+  --pad-y: clamp(4rem, 2.25rem + 6.5vw, 8.5rem);
+  /* A inclinação do logo. */
+  --skew: -14deg;
+
+  background: var(--branco);
+  color: var(--preto);
+  font-family: var(--texto);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.page ::selection {
+  background: var(--amarelo);
+  color: var(--preto);
+}

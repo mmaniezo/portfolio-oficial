@@ -1,0 +1,172 @@
+/* O protótipo de Edge no azul do app; o circuito e o display no escuro do Wokwi. */
+.edge {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  grid-template-areas:
+    'cabeca cabeca'
+    'circuito lado';
+  align-items: start;
+  gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--azul);
+  color: var(--branco);
+}
+
+.cabeca {
+  grid-area: cabeca;
+  min-width: 0;
+}
+
+.cabeca p {
+  color: var(--claro-2);
+}
+
+.edge a:focus-visible,
+.edge input:focus-visible {
+  outline-color: var(--amarelo);
+}
+
+.circuito {
+  grid-area: circuito;
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.circuito img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.circuito figcaption,
+.oled figcaption {
+  max-width: 44rem;
+  font-size: 0.9375rem;
+  color: var(--claro-2);
+}
+
+.circuito a {
+  color: var(--branco);
+  font-weight: 700;
+}
+
+.lado {
+  grid-area: lado;
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+/* O simulador: discreto, no escuro do Wokwi. */
+.simulador {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1.1rem;
+  border-radius: 0.75rem;
+  background: #262626;
+}
+
+.rotulo {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--amarelo);
+  cursor: pointer;
+}
+
+/* A barra de 10 LEDs do circuito. Apagado: a cor escura; aceso: a cor viva e um brilho curto. */
+.barra {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.2rem;
+  padding: 0.35rem;
+  border-radius: 0.25rem;
+  background: #0d0d0d;
+}
+
+.led {
+  height: 1.6rem;
+  border-radius: 0.1rem;
+  transition: background-color 0.1s linear;
+}
+
+.v {
+  background: #22341a;
+}
+
+.a {
+  background: #3a3418;
+}
+
+.r {
+  background: #3d1220;
+}
+
+.v.aceso {
+  background: #9dff3e;
+}
+
+.a.aceso {
+  background: #f0d73c;
+}
+
+.r.aceso {
+  background: #da012f;
+}
+
+/* O texto como no display OLED: branco no preto, fonte de terminal. */
+.tela {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid #1e3a66;
+  border-radius: 0.3rem;
+  background: #000;
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.telaPeq {
+  font-size: 0.8125rem;
+  color: #cfcfcf;
+}
+
+.codigo {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: #cfcfcf;
+  overflow-wrap: anywhere;
+}
+
+.oled {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.oled img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 60rem) {
+  .edge {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'cabeca'
+      'circuito'
+      'lado';
+  }
+
+  .lado {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    align-items: start;
+  }
+}

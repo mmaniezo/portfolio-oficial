@@ -1,0 +1,90 @@
+/*
+ * O jogo no cinza claro da área de conteúdo do app. Na tela larga: escalação e placar à
+ * esquerda, a corrida à direita (presa no topo enquanto se escolhe, se couber na tela).
+ * No celular: escalação, corrida, placar.
+ */
+.secao {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  background: var(--cinza-claro);
+  scroll-margin-top: 0;
+}
+
+.cabeca {
+  min-width: 0;
+}
+
+.cabeca .honesto {
+  max-width: 40rem;
+  margin-top: 1rem;
+  padding-left: 0.9rem;
+  border-left: 4px solid var(--amarelo);
+  color: var(--tinta-2);
+}
+
+.jogo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-areas:
+    'escalacao corrida'
+    'placar corrida';
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.areaEscalacao {
+  grid-area: escalacao;
+  min-width: 0;
+}
+
+.areaCorrida {
+  grid-area: corrida;
+  min-width: 0;
+  scroll-margin-top: 1rem;
+}
+
+.areaCorrida:focus {
+  outline: none;
+}
+
+/* Atalho para a corrida: só quando ela fica embaixo da escalação (celular, tablet). */
+.jogo .atalho {
+  display: none;
+  justify-self: start;
+}
+
+.areaPlacar {
+  grid-area: placar;
+  min-width: 0;
+}
+
+/*
+ * Tela larga: a corrida fica à vista enquanto se escolhe, se couber inteira na altura da janela
+ * (o .presa vem do useCabeNaTela). Em tela baixa ou com zoom, nada preso.
+ */
+@media (min-width: 64.0625rem) {
+  .presa {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+@media (max-width: 64rem) {
+  .jogo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'escalacao'
+      'corrida'
+      'placar';
+  }
+
+  .jogo .atalho {
+    display: inline-flex;
+  }
+}
+
+.nota {
+  max-width: 46rem;
+  font-size: 0.9375rem;
+  color: var(--tinta-2);
+}

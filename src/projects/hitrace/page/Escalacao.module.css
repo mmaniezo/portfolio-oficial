@@ -1,0 +1,317 @@
+/* A escalação com as peças do app: o quadro de créditos, os cartões cinza e a lista de opções. */
+.escalacao {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* O quadro "Créditos" do menu lateral: branco, cantos arredondados, sombra leve. */
+.saldo {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: 0 1rem;
+  min-width: min(100%, 15rem);
+  padding: 0.75rem 1.1rem 0.9rem;
+  border-radius: 0.6rem;
+  background: var(--branco);
+  box-shadow: 0 0.2rem 0.6rem rgb(0 0 0 / 0.18);
+}
+
+.saldoRotulo {
+  font-weight: 700;
+}
+
+.saldoValor {
+  justify-self: end;
+  font-family: var(--titulo);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--azul);
+}
+
+.saldoDe {
+  font-family: var(--texto);
+  font-size: 0.9375rem;
+  color: var(--tinta-2);
+}
+
+/* O que já foi gasto dos 100 créditos. */
+.saldoBarra {
+  grid-column: 1 / -1;
+  height: 0.45rem;
+  margin-top: 0.5rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--cinza);
+}
+
+.saldoBarra span {
+  display: block;
+  height: 100%;
+  background: var(--azul);
+  transition: width 0.25s ease;
+}
+
+/* As cinco vagas. */
+.vagas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vagas li {
+  display: grid;
+  min-width: 0;
+}
+
+/* Cartão cinza do app: título em Michroma, nome no meio, faixa escura com o preço. */
+.vaga {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.35rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0 0;
+  border: 2px solid transparent;
+  border-radius: 0.9rem;
+  background: var(--cinza);
+  color: var(--preto);
+  font-family: var(--texto);
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.vaga:hover {
+  border-color: var(--azul);
+}
+
+.vaga:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+.vagaTitulo {
+  padding-inline: 0.5rem;
+  font-family: var(--titulo);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.vagaNome {
+  align-self: center;
+  padding-inline: 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.vagaPe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.1rem;
+  padding: 0.3rem 0.5rem;
+  background: var(--cinza-escuro);
+  color: var(--branco);
+  font-weight: 700;
+}
+
+/* Vaga aberta: o cartão ganha a borda azul e a faixa vira azul com uma seta para a lista. */
+.aberta {
+  border-color: var(--azul);
+}
+
+.aberta .vagaPe {
+  background: var(--azul);
+}
+
+.aberta .vagaPe::after {
+  content: '';
+  width: 0;
+  height: 0;
+  margin-left: 0.25rem;
+  border-inline: 0.35rem solid transparent;
+  border-top: 0.45rem solid currentColor;
+}
+
+.icone {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+/* A lista de opções da vaga aberta. */
+.lista {
+  min-width: 0;
+  padding: clamp(0.9rem, 2.5vw, 1.25rem);
+  border-radius: 0.9rem;
+  background: var(--branco);
+  box-shadow: 0 0.2rem 0.6rem rgb(0 0 0 / 0.12);
+}
+
+.listaTitulo {
+  margin-bottom: 0.9rem;
+  font-family: var(--titulo);
+  font-size: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opcoes li {
+  display: grid;
+  min-width: 0;
+}
+
+.opcao {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--cinza);
+  border-radius: 0.7rem;
+  background: var(--cinza-claro);
+  color: var(--preto);
+  font-family: var(--texto);
+  text-align: left;
+  cursor: pointer;
+}
+
+.opcao:hover {
+  border-color: var(--azul);
+}
+
+.opcao:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.opcaoNome {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.opcaoDetalhe {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--tinta-2);
+}
+
+.opcaoPe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.preco,
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.estado {
+  font-size: 0.875rem;
+}
+
+/* Escolhido: o azul dos botões do app, com o check. */
+.escolhido {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: var(--branco);
+}
+
+.escolhido .opcaoDetalhe {
+  color: var(--claro-2);
+}
+
+/* Indisponível: hachurado, com o cadeado e quanto falta (a cor não fica sozinha). */
+.bloqueado {
+  border-style: dashed;
+  border-color: #9a9a9a;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cinza-claro) 0 0.45rem,
+    #e4e4e4 0.45rem 0.9rem
+  );
+  color: var(--tinta-2);
+  cursor: not-allowed;
+}
+
+.bloqueado:hover {
+  border-color: #9a9a9a;
+}
+
+.bloqueado .opcaoNome {
+  font-weight: 400;
+}
+
+/* Cinco cartões não cabem lado a lado: dois pilotos em cima, os outros três embaixo. */
+@media (max-width: 40rem) {
+  .vagas {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .vagas li {
+    grid-column: span 2;
+  }
+
+  .vagas li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  /* A lista em duas colunas compactas, para a largada não ficar longe das vagas. */
+  .opcoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .opcao {
+    padding: 0.45rem 0.55rem;
+    font-size: 0.9375rem;
+  }
+
+  .opcaoDetalhe {
+    font-size: 0.8125rem;
+  }
+
+  .opcaoPe {
+    margin-top: 0.2rem;
+  }
+}
