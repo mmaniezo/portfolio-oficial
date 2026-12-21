@@ -1,0 +1,115 @@
+/* Dois cartões lado a lado; o anterior à esquerda, o próximo à direita (a posição diz a direção). */
+.nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  width: 100%;
+}
+
+/* Cada cartão é uma amostra da identidade do projeto: fundo, cor do texto, fonte e uma faixa
+   grossa na cor de destaque. O contorno fino separa cartões claros de páginas claras. */
+.card {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 0.35rem;
+  min-height: clamp(8.5rem, 18vw, 11rem);
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  padding-top: clamp(1.4rem, 3vw, 2rem);
+  border-radius: 0.6rem;
+  background: var(--p-bg);
+  color: var(--p-fg);
+  font-family: var(--p-font);
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-fg) 18%, transparent);
+  transition: transform 160ms ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.6rem;
+  background: var(--p-accent);
+  transition: height 200ms ease;
+}
+
+.card:hover::before,
+.card:focus-visible::before {
+  height: 0.85rem;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--p-accent);
+  outline-offset: 3px;
+}
+
+.proximo {
+  justify-items: end;
+  text-align: right;
+}
+
+/* Sozinho (primeiro projeto da lista), o próximo ocupa a linha toda. */
+.proximo:only-child {
+  grid-column: 1 / -1;
+}
+
+.dica {
+  font-size: 0.85rem;
+  opacity: 0.78;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.proximo .linha {
+  flex-direction: row-reverse;
+}
+
+.marca {
+  flex: none;
+  width: clamp(1.8rem, 3.5vw, 2.4rem);
+  height: clamp(1.8rem, 3.5vw, 2.4rem);
+  object-fit: contain;
+}
+
+.nome {
+  color: var(--nome, inherit);
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.contexto {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* Fim da lista: volta para a Home, com as cores do portfólio. */
+.todos {
+  --p-bg: var(--ink, #15171b);
+  --p-fg: var(--paper, #ecedef);
+  --p-accent: var(--signal, #f70000);
+  --p-font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
