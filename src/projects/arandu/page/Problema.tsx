@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import VideoYoutube from '../../../components/project/VideoYoutube'
 import l from './shared.module.css'
 import s from './Problema.module.css'
 
@@ -53,6 +54,19 @@ export default function Problema() {
           </span>
         </p>
       </div>
+
+      {/* O vídeo do projeto conta o mesmo problema pela história de um agricultor. */}
+      <figure className={s.filme}>
+        <VideoYoutube
+          id="6xo40TDhIYo"
+          title="Arandu - A tecnologia dos satélites no bolso do pequeno agricultor"
+          duration="2 min 57 s"
+        />
+        <figcaption className={s.filmeLegenda}>
+          O vídeo da equipe conta o problema pela história de um agricultor: a seca que ele só vê
+          quando já é tarde, e o app que mostra a cor da lavoura e diz o que fazer.
+        </figcaption>
+      </figure>
     </section>
   )
 }

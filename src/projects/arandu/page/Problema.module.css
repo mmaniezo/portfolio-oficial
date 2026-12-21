@@ -127,3 +127,21 @@
     padding-inline: 0;
   }
 }
+
+/* O vídeo do projeto, depois do problema. */
+.filme {
+  display: grid;
+  gap: 0.875rem;
+  max-width: 60rem;
+  margin: clamp(3.5rem, 8vw, 6rem) 0 0;
+  --video-accent: var(--verde);
+  --video-on-accent: var(--tinta);
+  --video-radius: 1rem;
+}
+
+.filmeLegenda {
+  max-width: 40rem;
+  color: var(--tinta2);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
