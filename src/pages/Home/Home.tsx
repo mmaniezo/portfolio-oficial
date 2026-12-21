@@ -1,4 +1,5 @@
 import SiteHeader from '../../components/SiteHeader'
+import Hero from './sections/Hero'
 
 /** Apresentação e índice; as vitrines dos projetos entram depois. */
 export default function Home() {
@@ -6,7 +7,7 @@ export default function Home() {
     <>
       <SiteHeader hidden={false} />
       <main>
-
+        <Hero />
       </main>
     </>
   )

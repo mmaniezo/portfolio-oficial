@@ -1,0 +1,67 @@
+/* A cor do traço vem de quem usa (color); o ponto é sempre o vermelho do site. */
+.linha {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+/* O ponto anda pelo offset-path (o mesmo desenho da linha), que o componente põe no style. */
+.ponto {
+  fill: var(--signal);
+  offset-rotate: 0deg;
+}
+
+/*
+  Desktop: uma volta a cada 28s; o atraso negativo faz o ponto já começar de lado.
+  O ponto tem o tamanho do B em px de tela, clamp(7px, 0.55vw, 12px), e não 2% do disco: senão
+  some num notebook estreito e cresce demais numa tela grande. Dentro do SVG, px é unidade do
+  viewBox, e 1 unidade = 1% do disco = 1cqi (o retrato é o contêiner): por isso a divisão.
+  Sem suporte a essa conta, vale o r do atributo.
+*/
+.volta {
+  r: calc(clamp(3.5px, 0.275vw, 6px) / 1cqi * 1px);
+  animation: volta 28s linear -5s infinite;
+}
+
+/* Celular: vai e volta devagar, de ponta a ponta (14s por trecho). */
+.vaivem {
+  animation: volta 14s cubic-bezier(0.37, 0, 0.63, 1) -4s infinite alternate;
+}
+
+@keyframes volta {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* O SVG escala com a caixa do anel (o max-width global de svg não pode encolhê-lo). */
+.anel {
+  max-width: none;
+  overflow: visible;
+}
+
+/* O SVG do chão fica centrado na borda de cima do invólucro (que o Hero posiciona, com altura 0). */
+.chao {
+  position: relative;
+}
+
+.chao svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  overflow: visible;
+  translate: 0 -50%;
+}
+
+/* Movimento reduzido: o ponto fica parado num lugar visível da linha. */
+@media (prefers-reduced-motion: reduce) {
+  .volta,
+  .vaivem {
+    animation: none;
+    offset-distance: var(--repouso);
+  }
+}
