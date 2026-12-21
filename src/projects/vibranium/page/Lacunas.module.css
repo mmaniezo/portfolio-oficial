@@ -1,0 +1,61 @@
+/* Preto do rodapé do site, antes do marrom do fim. */
+.lacunas {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  background: var(--preto-2);
+  color: var(--claro);
+}
+
+.lados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.lado {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1.25rem 1.35rem 1.4rem;
+  border: 1px dashed #5b5244;
+  border-radius: var(--raio);
+}
+
+/* O lado do código é o que existe de fato: borda cheia em vez de tracejada. */
+.codigo {
+  border: 2px solid var(--amarelo);
+}
+
+.h3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--amarelo);
+}
+
+.lista {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--claro-2);
+}
+
+.lista li::marker {
+  color: var(--ambar);
+}
+
+.nota {
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  color: var(--claro-2);
+}
+
+@media (max-width: 48rem) {
+  .lados {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

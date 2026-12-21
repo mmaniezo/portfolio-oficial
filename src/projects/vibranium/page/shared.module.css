@@ -1,0 +1,88 @@
+/* Peças comuns das seções: margens, títulos, texto de apoio, botão e legendas. */
+
+.section {
+  padding: var(--pad-y) var(--edge);
+}
+
+/* Títulos em Outfit pesada, como "O que é o VIBRANIUM?" no site, só que bem maiores. */
+.h2 {
+  max-width: 18ch;
+  font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.h3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
+  line-height: 1.5;
+  color: var(--tinta-2);
+  text-wrap: pretty;
+}
+
+/* Pílula preta com o amarelo da marca no texto (no site, os botões do menu são pílulas). */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--preto);
+  border-radius: 999px;
+  background: var(--preto);
+  color: var(--amarelo);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.botao:hover {
+  background: transparent;
+  color: var(--preto);
+}
+
+/* Legenda curta embaixo de imagens e peças. */
+.legenda {
+  max-width: 36rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--tinta-2);
+  text-wrap: pretty;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  /* Sem ligaduras: o "->" do monitor serial e o código aparecem como foram digitados. */
+  font-variant-ligatures: none;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

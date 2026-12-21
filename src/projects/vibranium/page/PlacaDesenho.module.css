@@ -1,0 +1,117 @@
+/*
+ * Estados vêm do botão em volta (Placa.module.css):
+ *   [data-pisando='true'] o pé está em cima: discos afundam e a sola aparece;
+ *   [data-sinal='true']   ainda há sinal: os anéis em volta dos discos aparecem.
+ * --vib (0 a 1) é a amplitude da vibração, escrita pelo laço de animação.
+ */
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.caixa {
+  fill: var(--papelao);
+}
+
+.ondulacao {
+  stroke: var(--papelao-escuro);
+  stroke-width: 0.6;
+  opacity: 0.35;
+}
+
+.borda {
+  fill: none;
+  stroke: var(--papelao-escuro);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2;
+}
+
+.fioVermelho,
+.fioPreto {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.fioVermelho {
+  stroke: #c8281e;
+}
+
+.fioPreto {
+  stroke: #1d1b19;
+}
+
+.solda {
+  fill: #b9b9b9;
+}
+
+.disco {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 90ms ease-out;
+}
+
+.latao {
+  fill: var(--latao);
+  stroke: #8f6d22;
+  stroke-width: 0.8;
+}
+
+.ceramica {
+  fill: var(--ceramica);
+}
+
+.eletrodo {
+  fill: #c9ccd0;
+  stroke: #a8abb0;
+  stroke-width: 0.5;
+  transition: fill 90ms ease-out;
+}
+
+/* Anel tracejado em volta do disco: aparece com o sinal (forma, não só cor). */
+.anel {
+  fill: none;
+  stroke: var(--amarelo);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2.5;
+  opacity: 0;
+}
+
+.pe {
+  fill: rgb(14 12 12 / 0.28);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+[data-pisando='true'] .disco {
+  transform: scale(0.9);
+}
+
+[data-pisando='true'] .eletrodo {
+  fill: #8d9096;
+}
+
+[data-pisando='true'] .pe {
+  opacity: 1;
+}
+
+/* Sem o laço de animação (menos movimento), --vib fica em 1 e o anel aparece inteiro. */
+[data-sinal='true'] .anel {
+  opacity: calc(0.2 + 0.8 * var(--vib, 1));
+}
+
+/* A placa treme com a força da vibração. Só quando a pessoa não pediu menos movimento. */
+[data-sinal='true'][data-movimento='true'] .svg {
+  animation: tremer 70ms linear infinite alternate;
+}
+
+@keyframes tremer {
+  from {
+    translate: calc(var(--vib, 0) * -1.4px) calc(var(--vib, 0) * 0.6px);
+  }
+
+  to {
+    translate: calc(var(--vib, 0) * 1.4px) calc(var(--vib, 0) * -0.6px);
+  }
+}

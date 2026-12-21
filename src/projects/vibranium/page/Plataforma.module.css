@@ -1,0 +1,158 @@
+/* O amarelo da página "Vibranium BI" do site. O menu copia a barra lateral do próprio BI. */
+.plataforma {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  background: var(--amarelo);
+  color: var(--preto);
+}
+
+.lead {
+  color: var(--tinta-amarela);
+}
+
+.bi {
+  display: grid;
+  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.menu {
+  display: grid;
+  gap: 1.25rem;
+  align-self: start;
+  min-width: 0;
+}
+
+/* O "VIBRANIUM BI" do topo da barra lateral: caixa branca, BI em amarelo com contorno. */
+.marca {
+  justify-self: start;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.4rem;
+  background: var(--branco);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Contorno de 2px: com o preenchimento por cima, sobra 1px preto em volta de cada letra,
+   o bastante para o amarelo não sumir no branco (como no logo do BI). */
+.marca span {
+  color: var(--amarelo);
+  -webkit-text-stroke: 2px var(--preto);
+  paint-order: stroke fill;
+}
+
+.abas {
+  display: grid;
+  border-top: 2px solid var(--preto);
+}
+
+/* Cada item é uma faixa com linha embaixo, como no BI; o ativo ganha o fundo branco. */
+.aba {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-bottom: 2px solid var(--preto);
+  background: transparent;
+  color: var(--preto);
+  font: inherit;
+  font-size: 1.0625rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.aba:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+
+.aba[aria-selected='true'] {
+  background: var(--branco);
+  font-weight: 700;
+}
+
+/* Marca de forma no item ativo (não só a cor do fundo). */
+.aba[aria-selected='true']::after {
+  content: '';
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-top: 2.5px solid currentColor;
+  border-right: 2.5px solid currentColor;
+  rotate: 45deg;
+}
+
+.aba:focus-visible {
+  outline: 3px solid var(--preto);
+  outline-offset: -3px;
+}
+
+.painel {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.notebook {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1.25rem 1.25rem rgb(100 73 0 / 0.35));
+}
+
+.texto {
+  max-width: 34rem;
+  min-height: 3em;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.ressalva {
+  max-width: 44rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.6rem;
+  background: var(--preto);
+  color: var(--claro);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.ressalva strong {
+  color: var(--amarelo);
+}
+
+/* Estreito: o menu vira uma fileira em cima da tela. */
+@media (max-width: 48rem) {
+  .bi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .abas {
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 0;
+  }
+
+  .aba {
+    flex: 1 1 auto;
+    justify-content: center;
+    border: 2px solid var(--preto);
+    margin: 0 -2px -2px 0;
+  }
+
+  .aba[aria-selected='true']::after {
+    display: none;
+  }
+
+  .aba[aria-selected='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+}

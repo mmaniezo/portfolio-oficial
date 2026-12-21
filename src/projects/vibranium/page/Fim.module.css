@@ -1,0 +1,93 @@
+/* O marrom #644900 do rodapé do site, com o amarelo nos destaques. */
+.fim {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  background: var(--marrom);
+  color: var(--claro);
+}
+
+.topo {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+.simbolo {
+  width: auto;
+  height: clamp(3rem, 2.4rem + 2vw, 4.5rem);
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.bloco {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 2px solid var(--amarelo);
+}
+
+.h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--amarelo);
+}
+
+.pessoas {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.1875rem;
+}
+
+.links {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.links a {
+  justify-self: start;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.links a:hover {
+  color: var(--amarelo);
+  text-decoration-thickness: 2px;
+}
+
+.dono {
+  font-size: 0.9375rem;
+  color: #e9dcc0;
+}
+
+.pager {
+  padding-top: 2rem;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+@media (max-width: 44rem) {
+  .colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

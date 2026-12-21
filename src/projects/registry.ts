@@ -1,3 +1,4 @@
+import { vibranium } from './vibranium'
 import { ecoAlert } from './ecoalert'
 import { macrovision } from './macrovision'
 import { localizar } from './localizar'
@@ -11,6 +12,7 @@ import type { Project, ProjectMeta } from './types'
  * Cada projeto mora na própria pasta (veja src/projects/_template).
  */
 export const projects: Project[] = [
+  vibranium,
   ecoAlert,
   macrovision,
   localizar,

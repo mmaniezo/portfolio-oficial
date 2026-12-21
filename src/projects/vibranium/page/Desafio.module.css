@@ -1,0 +1,113 @@
+/* Fundo claro com as trilhas amarelas nas laterais, como a seção "O que é" do site. */
+.desafio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  /* A imagem tem as trilhas só nas pontas: um pouco mais larga que a seção, elas caem na margem
+     e não passam por baixo do texto. */
+  background: var(--branco) url('../assets/page/trilhas.webp') center / 114% auto no-repeat;
+}
+
+.texto {
+  min-width: 0;
+}
+
+.onde {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  min-width: 0;
+}
+
+.rotulo {
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+
+/* As três palavras grandes, cada uma com uma onda pequena na frente. */
+.ambientes {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.ambientes li {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.ambientes li::before {
+  content: '';
+  flex: none;
+  width: 1.1em;
+  height: 0.5em;
+  background: var(--ambar);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 20'%3E%3Cpath d='M2 10c5-11 9-11 10 0s5 11 10 0 5-11 10 0 5 11 10 0' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.bi {
+  display: grid;
+  gap: 0.85rem;
+}
+
+/* Cartão no estilo do BI: título forte, abas com contorno e a primeira aba ativa em amarelo. */
+.cartao {
+  padding: 1rem 1.1rem 1.2rem;
+  border-radius: 0.9rem;
+  background: var(--branco);
+  box-shadow:
+    0 0 0 1px #d6d2c8,
+    0 1rem 2rem -1.25rem rgb(14 12 12 / 0.35);
+}
+
+.cartaoTitulo {
+  margin-bottom: 0.6rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1.5px solid var(--preto);
+  border-radius: 0.3rem;
+  overflow: hidden;
+  font-size: 0.9375rem;
+}
+
+.abas li {
+  flex: 1 1 auto;
+  padding: 0.45rem 0.8rem;
+  text-align: center;
+  border-right: 1.5px solid var(--preto);
+}
+
+.abas li:last-child {
+  border-right: 0;
+}
+
+.abaAtiva {
+  background: var(--amarelo);
+  font-weight: 700;
+}
+
+@media (max-width: 56rem) {
+  .desafio {
+    grid-template-columns: minmax(0, 1fr);
+    /* Numa coluna só, as trilhas da imagem ficariam cortadas: some o ornamento. */
+    background-image: none;
+  }
+}

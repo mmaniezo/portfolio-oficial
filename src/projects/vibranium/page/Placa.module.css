@@ -1,0 +1,298 @@
+/* A bancada: fundo preto do logo, a placa de papelão à esquerda e o caminho à direita. */
+.placa {
+  background: var(--preto);
+  color: var(--claro);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.lado {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.lead {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--claro-2);
+}
+
+/* A placa e o resumo: o resumo vai ao lado se couber, senão logo abaixo. */
+.bancada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* A placa é um botão de verdade. touch-action: o dedo segura sem rolar a página. */
+.botao {
+  display: grid;
+  flex: 1 1 18rem;
+  gap: 0.75rem;
+  min-width: 0;
+  /* Em tela baixa (zoom alto), a placa e o "Pisar" cabem juntos na altura da janela.
+     1.375 é a proporção do desenho (220 × 160). */
+  max-width: min(34rem, (100svh - 7rem) * 1.375);
+  padding: clamp(0.6rem, 1.5vw, 0.9rem);
+  border: 2px solid #3a342b;
+  border-radius: 1rem;
+  background: #1a1714;
+  color: var(--claro);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 120ms ease;
+}
+
+.botao:hover {
+  border-color: #6b604f;
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 4px;
+}
+
+.botao[data-pisando='true'] {
+  border-color: var(--amarelo);
+}
+
+.rotulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.pisar {
+  padding: 0.45rem 1.4rem;
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: var(--preto);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: scale 90ms ease-out;
+}
+
+.botao[data-pisando='true'] .pisar {
+  scale: 0.95;
+}
+
+.estado {
+  color: var(--claro-2);
+  font-size: 0.9375rem;
+}
+
+/* Linha de estado: uma luz vazada parada, cheia enquanto há sinal (forma e texto mudam). */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.luz {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid var(--claro-2);
+  border-radius: 50%;
+}
+
+.status[data-sinal='true'] .luz {
+  border-color: var(--amarelo);
+  background: var(--amarelo);
+}
+
+.dica {
+  max-width: 34rem;
+  font-size: 0.9375rem;
+  color: var(--claro-2);
+}
+
+.honesto {
+  max-width: 34rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--ambar);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--claro-2);
+  text-wrap: pretty;
+}
+
+.honesto strong {
+  color: var(--claro);
+}
+
+/* Resumo do caminho colado à placa: os três traços pequenos e a última linha da serial,
+   numerados como as etapas. Numa coluna estreita (ao lado da placa) os traços empilham. */
+.resumo {
+  container-type: inline-size;
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+.miniTracos {
+  display: grid;
+  gap: 0.4rem;
+}
+
+@container (min-width: 20rem) {
+  .miniTracos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.resumo .mini svg {
+  height: 2.75rem;
+}
+
+.miniSerial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  background: #050505;
+  box-shadow: inset 0 0 0 1px #2f2a22;
+  font-size: 0.875rem;
+}
+
+.miniRotulo {
+  color: var(--claro-2);
+  font-size: 0.6875rem;
+}
+
+.miniValor {
+  color: #a39b8c;
+}
+
+.resumo[data-sinal='true'] .miniValor {
+  color: var(--amarelo);
+  font-weight: 700;
+}
+
+/* O caminho: quatro etapas ligadas por um fio. */
+.etapas {
+  container-type: inline-size;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapa {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem;
+  border: 1px solid #2b2620;
+  border-radius: 0.75rem;
+  background: #141210;
+}
+
+/* O fio entre uma etapa e a próxima. */
+.etapa + .etapa::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 1.7rem;
+  width: 2px;
+  height: 1rem;
+  background: var(--ambar);
+}
+
+@container (min-width: 34rem) {
+  .etapa {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .etapaEsp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cabeca {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.6rem;
+}
+
+.n {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--amarelo);
+  color: var(--preto);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.simbolo {
+  width: 2.5rem;
+  height: auto;
+  margin-top: 0.1rem;
+  color: var(--amarelo);
+}
+
+.cabecaTexto {
+  min-width: 0;
+}
+
+.h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.etapaTexto {
+  margin-top: 0.15rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--claro-2);
+}
+
+/* Tela larga: a placa fica parada à esquerda enquanto o caminho corre à direita. */
+@media (min-width: 64rem) {
+  .grade {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 40rem) {
+  .lado {
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  /* Com a placa presa ao lado do caminho, o caminho inteiro já está à vista. */
+  .resumo {
+    display: none;
+  }
+}
