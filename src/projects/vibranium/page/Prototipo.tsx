@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import VideoYoutube from '../../../components/project/VideoYoutube'
 import { CODIGO, COMPONENTES, LINHA_FORMULA } from '../data/conteudo'
 import { REFERENCIAS, linhaSerial, volts } from '../data/placa'
 import l from './shared.module.css'
@@ -40,6 +41,19 @@ export default function Prototipo() {
         </p>
       </div>
 
+      {/* A caixa de verdade: no vídeo do canal do Rafael, o multímetro sobe quando a caixa vibra. */}
+      <figure className={s.filme}>
+        <VideoYoutube
+          id="GOvKuxUUxu0"
+          title="Vibranium, a eletricidade por vibração na sua mão!"
+          duration="3 min 28 s"
+        />
+        <figcaption className={l.legenda}>
+          A caixa de papelão funcionando: a cada batida, a tensão sobe no multímetro e aparece no
+          Vibranium BI.
+        </figcaption>
+      </figure>
+
       <div className={s.colunas}>
         <div className={s.pecas}>
           <h3 className={l.h3}>Componentes físicos</h3>
@@ -55,8 +69,8 @@ export default function Prototipo() {
             ))}
           </ul>
           <p className={l.legenda}>
-            Lista do README do repositório Edge; o pino 34 vem do Vibranium.ino. Não há foto da
-            caixa nos repositórios: o desenho da placa, mais acima, segue a descrição do README.
+            Lista do README do repositório Edge; o pino 34 vem do Vibranium.ino. A caixa aparece no
+            vídeo acima; o desenho da placa, mais no começo, segue a descrição do README.
           </p>
         </div>
 

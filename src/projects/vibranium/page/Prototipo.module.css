@@ -5,6 +5,17 @@
   background: var(--cinza);
 }
 
+/* O vídeo do protótipo: largo, mas sem passar da medida do texto mais o código. */
+.filme {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 60rem;
+  margin: 0;
+  --video-accent: var(--amarelo);
+  --video-on-accent: var(--preto);
+  --video-radius: var(--raio);
+}
+
 .colunas {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);

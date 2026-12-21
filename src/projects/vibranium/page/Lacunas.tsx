@@ -36,7 +36,9 @@ export default function Lacunas() {
       </div>
 
       <p className={s.nota}>
-        Também não há medições de tensão registradas, e o repositório da parte em Python está vazio.
+        No vídeo do protótipo, a tensão do ESP32 aparece no Vibranium BI enquanto a caixa vibra; o
+        código desse envio é que não foi publicado. Também não há medições de tensão salvas nos
+        repositórios, e o da parte em Python está vazio.
       </p>
     </section>
   )
