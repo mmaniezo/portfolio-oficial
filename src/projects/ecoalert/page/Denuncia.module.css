@@ -1,0 +1,120 @@
+.denuncia {
+  --vao: clamp(2.5rem, 6vw, 6rem);
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  background: var(--fundo-escuro);
+}
+
+/* Os dois lados lado a lado, com a seta no vão entre eles. */
+.fluxo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--vao);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passo {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.seta {
+  position: absolute;
+  top: 40%;
+  left: calc(var(--vao) / -2);
+  width: 2.75rem;
+  height: auto;
+  color: var(--verde);
+  transform: translateX(-50%);
+}
+
+.texto {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding-top: 1rem;
+}
+
+.quem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  color: var(--verde-claro);
+}
+
+/* Aqui a numeração é de verdade: primeiro um envia, depois o outro valida. */
+.numero {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--sobre-verde);
+  font-family: var(--titulo);
+  font-weight: 700;
+}
+
+.regras {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.regras li {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--linha);
+  line-height: 1.45;
+}
+
+.codigo {
+  font-family: var(--titulo);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--verde-claro);
+}
+
+/* Telas médias: cada lado vira uma linha, e a seta aponta para baixo. */
+@media (max-width: 75rem) {
+  .fluxo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .passo {
+    grid-template-columns: auto minmax(0, 32rem);
+  }
+
+  .seta {
+    top: calc(var(--vao) / -2);
+    left: min(7.5rem, 32vw);
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+/* Celular: tela em cima, texto embaixo. */
+@media (max-width: 40rem) {
+  .passo {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .texto {
+    justify-self: stretch;
+  }
+
+  .seta {
+    left: 50%;
+  }
+}

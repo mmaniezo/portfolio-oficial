@@ -1,0 +1,136 @@
+.controle {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 0 1.1rem;
+  border-top: 1px solid var(--linha);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.rotulo {
+  font-family: var(--titulo);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.valor {
+  font-family: var(--titulo);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--verde-claro);
+}
+
+/* Sem dado: o valor vira texto em itálico, e o slider some para um traço apagado. */
+.controle[data-informado='false'] .valor {
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--texto-2);
+}
+
+/* Slider: trilho verde-escuro e botão verde vivo, grandes o bastante para o dedo. */
+.slider {
+  width: 100%;
+  height: 2.25rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 1rem;
+  background: var(--fundo-claro);
+  box-shadow: inset 0 0 0 1px var(--linha);
+}
+
+.slider::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 1rem;
+  background: var(--fundo-claro);
+  box-shadow: inset 0 0 0 1px var(--linha);
+}
+
+.slider::-webkit-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.625rem;
+  border: 3px solid var(--sobre-verde);
+  border-radius: 50%;
+  background: var(--verde);
+  appearance: none;
+}
+
+.slider::-moz-range-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 3px solid var(--sobre-verde);
+  border-radius: 50%;
+  background: var(--verde);
+}
+
+.slider:focus-visible {
+  outline-offset: 2px;
+}
+
+.slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.slider:disabled::-webkit-slider-thumb {
+  background: var(--texto-2);
+}
+
+.slider:disabled::-moz-range-thumb {
+  background: var(--texto-2);
+}
+
+.pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.faixa {
+  flex: 1 1 14rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+
+.pontos {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.blocos {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.blocos span {
+  width: 0.7rem;
+  height: 1.1rem;
+  border: 2px solid var(--verde-claro);
+  border-radius: 0.2rem;
+  transition: background-color 0.2s ease;
+}
+
+.blocos span[data-aceso='true'] {
+  background: var(--verde-claro);
+}

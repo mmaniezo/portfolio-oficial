@@ -1,0 +1,290 @@
+.medidor {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.head {
+  display: grid;
+}
+
+/* Painel + prova lado a lado em telas largas; a prova desce em telas menores. */
+.bancada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+/* O painel do instrumento: o verde mais escuro, com o contorno verde-claro dos botões. */
+.painel {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 2px solid var(--fundo-claro);
+  border-radius: var(--raio);
+  background: var(--fundo-escuro);
+}
+
+.caixa {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* Controles e resultado lado a lado quando o próprio painel tem espaço (vale com zoom). */
+@container (min-width: 48rem) {
+  .painel {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 4cqi, 3.5rem);
+  }
+}
+
+.controles {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.grupo {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.grupoNome {
+  font-family: var(--titulo);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.nota {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cidade: botão verde-claro do app; a escolhida fica verde vivo, com borda e um visto. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.95rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--verde-claro);
+  color: var(--sobre-verde);
+  font-family: var(--texto);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--verde);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--branco);
+  background: var(--verde);
+  font-weight: 700;
+}
+
+.chip[aria-pressed='true']::before {
+  content: '';
+  flex: none;
+  width: 0.35rem;
+  height: 0.7rem;
+  margin: -0.15rem 0.15rem 0 0;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+/* Versão da regra: três botões colados, como um seletor. */
+.segmentos {
+  gap: 0;
+}
+
+.segmentos li {
+  display: flex;
+}
+
+.segmento {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--verde-claro);
+  background: transparent;
+  color: var(--branco);
+  font-family: var(--texto);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.segmentos li + li .segmento {
+  margin-left: -2px;
+}
+
+.segmentos li:first-child .segmento {
+  border-radius: 999px 0 0 999px;
+}
+
+.segmentos li:last-child .segmento {
+  border-radius: 0 999px 999px 0;
+}
+
+.segmento:hover {
+  background: var(--fundo-claro);
+}
+
+.segmento[aria-pressed='true'] {
+  background: var(--verde-claro);
+  color: var(--sobre-verde);
+  font-weight: 700;
+}
+
+.segmento:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.sliders {
+  display: grid;
+}
+
+/* Resumo que acompanha os sliders no celular: preso ao pé da tela, dentro dos controles. */
+.resumo {
+  --cor: var(--baixo);
+  position: sticky;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--cor);
+  border-radius: 1rem;
+  background: var(--barra);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.resumo[data-nivel='MÉDIO'] {
+  --cor: var(--medio);
+}
+
+.resumo[data-nivel='ALTO'] {
+  --cor: var(--alto);
+}
+
+.resumo strong {
+  font-family: var(--titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor);
+}
+
+.resumoBarras {
+  width: 1.75rem;
+  height: auto;
+  color: var(--cor);
+}
+
+.resumoConta {
+  margin-left: auto;
+  font-family: var(--titulo);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tela baixa (zoom alto): nada fica preso, tudo flui. */
+@media (max-height: 30rem) {
+  .resumo {
+    position: static;
+  }
+}
+
+/* A prova: o recorte do cartão de notificações da tela real (região de 652 × 374 px, a partir de 64, 204). */
+.prova {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.recorte {
+  position: relative;
+  aspect-ratio: 652 / 374;
+  overflow: hidden;
+  border: 2px solid var(--fundo-claro);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+
+.recorte img {
+  position: absolute;
+  top: -54.545%;
+  left: -9.816%;
+  width: 119.63%;
+  max-width: none;
+  height: auto;
+}
+
+@media (max-width: 75rem) {
+  .bancada {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prova {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .prova {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  /* Em tela estreita os três botões não cabem colados: viram uma pilha. */
+  .segmentos {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .segmentos li + li .segmento {
+    margin: -2px 0 0;
+  }
+
+  .segmento {
+    width: 100%;
+  }
+
+  .segmentos li:first-child .segmento {
+    border-radius: 1rem 1rem 0 0;
+  }
+
+  .segmentos li:last-child .segmento {
+    border-radius: 0 0 1rem 1rem;
+  }
+}
+
+/* Com o resultado ao lado dos sliders, o resumo preso é desnecessário (vem depois de .resumo). */
+@container (min-width: 48rem) {
+  .resumo {
+    display: none;
+  }
+}

@@ -1,0 +1,81 @@
+/* O problema fica no tom mais escuro do verde: é a fumaça antes do app. */
+.problema {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  background: var(--fundo-escuro);
+}
+
+/* Três colunas separadas por fios, como uma régua de leitura. */
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--verde);
+}
+
+.item {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.5rem 1.75rem 0 0;
+}
+
+.item + .item {
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--linha);
+}
+
+.antes {
+  font-size: 0.9375rem;
+  color: var(--texto-2);
+}
+
+.valor {
+  font-family: var(--titulo);
+  font-size: clamp(3rem, 2rem + 4vw, 6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--verde-claro);
+  overflow-wrap: anywhere;
+}
+
+/* O terceiro não é número: fica na mesma escala, mas em branco e caixa alta. */
+.reativo .valor {
+  margin-top: calc(0.9375rem * 1.6 + 0.35rem);
+  color: var(--branco);
+  text-transform: uppercase;
+}
+
+.texto {
+  max-width: 22rem;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.fonte {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--texto-2);
+}
+
+@media (max-width: 52rem) {
+  .numeros {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .item,
+  .item + .item {
+    padding: 1.25rem 0;
+    border-left: 0;
+  }
+
+  .item + .item {
+    border-top: 1px solid var(--linha);
+  }
+
+  .reativo .valor {
+    margin-top: 0;
+  }
+}

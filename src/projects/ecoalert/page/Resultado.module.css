@@ -1,0 +1,299 @@
+.resultado {
+  --cor: var(--baixo);
+  --cor-escura: var(--baixo-escuro);
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.resultado[data-nivel='MÉDIO'] {
+  --cor: var(--medio);
+  --cor-escura: var(--medio-escuro);
+}
+
+.resultado[data-nivel='ALTO'] {
+  --cor: var(--alto);
+  --cor-escura: var(--alto-escuro);
+}
+
+/* Nível: as barras e a palavra grande, na cor do nível. */
+.topo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  column-gap: 1rem;
+  color: var(--cor);
+}
+
+.barras {
+  grid-row: 1;
+  width: clamp(3rem, 2.5rem + 2vw, 4.25rem);
+  height: auto;
+  align-self: end;
+  margin-bottom: 0.3rem;
+}
+
+.nivel {
+  font-family: var(--titulo);
+  font-size: clamp(3rem, 2.2rem + 3vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* "Risco" pequeno em cima: a palavra do nível fica sozinha numa linha, sem acento encostar. */
+.nivelRisco {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--texto);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+  color: var(--branco);
+}
+
+.conta {
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+  font-family: var(--titulo);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--branco);
+}
+
+.legendaConta {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+
+/* Régua com uma casa por soma possível. A casa atual acende e ganha uma seta. */
+.casas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  margin: 0;
+  padding: 1.6rem 0 0.75rem;
+  list-style: none;
+}
+
+.casas li {
+  --zona: var(--baixo);
+  position: relative;
+  display: grid;
+}
+
+.casas li[data-nivel='MÉDIO'] {
+  --zona: var(--medio);
+}
+
+.casas li[data-nivel='ALTO'] {
+  --zona: var(--alto);
+}
+
+/* Um vão maior quando o nível muda, para os grupos se lerem sozinhos. */
+.casas li[data-inicio='true']:not(:first-child) {
+  margin-left: 0.5rem;
+}
+
+.zonaNome {
+  position: absolute;
+  bottom: calc(100% + 0.3rem);
+  left: 0;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  color: var(--zona);
+}
+
+.casa {
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+  border: 2px solid var(--zona);
+  border-radius: 0.5rem;
+  font-family: var(--titulo);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--branco);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.casas li[data-atual='true'] .casa {
+  background: var(--zona);
+  color: var(--sobre-verde);
+}
+
+.casas li[data-atual='true']::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 0.2rem);
+  left: 50%;
+  border: 0.45rem solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--branco);
+  transform: translateX(-50%);
+}
+
+/* Régua contínua da versão só com temperatura. */
+.reguaContinua {
+  position: relative;
+  padding: 0 0 1.75rem;
+  margin-top: 0.5rem;
+}
+
+/* Os nomes das zonas ficam em cima da faixa: o marcador nunca passa por cima deles. */
+.zonasNomes {
+  display: flex;
+  gap: 0.2rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.zonasNomes span {
+  min-width: 0;
+  white-space: nowrap;
+  color: var(--baixo);
+}
+
+.zonasNomes span[data-nivel='MÉDIO'] {
+  color: var(--medio);
+}
+
+.zonasNomes span[data-nivel='ALTO'] {
+  color: var(--alto);
+}
+
+.faixa {
+  position: relative;
+}
+
+.zonas {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.zonas span {
+  min-width: 0;
+  min-height: 2.25rem;
+  border: 2px solid var(--baixo);
+  border-radius: 0.5rem;
+}
+
+.zonas span[data-nivel='MÉDIO'] {
+  border-color: var(--medio);
+}
+
+.zonas span[data-nivel='ALTO'] {
+  border-color: var(--alto);
+}
+
+.marcador {
+  position: absolute;
+  top: -0.4rem;
+  width: 0.35rem;
+  height: 3.05rem;
+  border-radius: 1rem;
+  background: var(--branco);
+  box-shadow: 0 0 0 2px var(--fundo-escuro);
+  transform: translateX(-50%);
+  transition: left 0.2s ease;
+}
+
+.marcas {
+  position: relative;
+  height: 1.25rem;
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--texto-2);
+}
+
+.marcas span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.marcas span:first-child {
+  transform: none;
+}
+
+.marcas span:last-child {
+  transform: translateX(-100%);
+}
+
+/* A notificação do app: cartão cinza-claro, envelope e o rótulo do nível colorido. */
+.notificacao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  margin: 0.5rem 0 0;
+  padding: 1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--cartao);
+  color: var(--cartao-texto);
+}
+
+.envelope {
+  width: 2.25rem;
+  height: auto;
+  margin-top: 0.2rem;
+}
+
+.mensagem {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.etiqueta {
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--cor-escura);
+}
+
+.fonteMsg {
+  grid-column: 2;
+  font-size: 0.8125rem;
+  color: #3d3d3d;
+}
+
+/* RN01: com risco alto, o SMS sai de qualquer jeito. Um balão simples, não um celular. */
+.sms {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.35rem 0.75rem;
+}
+
+.smsTag {
+  padding: 0.2rem 0.5rem;
+  border: 2px solid var(--alto);
+  border-radius: 0.4rem;
+  font-family: var(--titulo);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--alto);
+}
+
+.smsBalao {
+  position: relative;
+  padding: 0.75rem 1rem;
+  border-radius: 1.1rem 1.1rem 1.1rem 0.25rem;
+  background: var(--branco);
+  color: var(--cartao-texto);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.regra {
+  grid-column: 2;
+  font-size: 0.8125rem;
+  color: var(--texto-2);
+}

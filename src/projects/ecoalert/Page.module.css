@@ -1,0 +1,61 @@
+/*
+ * Página do EcoAlert: a página é o próprio app. O verde-escuro das telas é a base,
+ * o verde vivo do logo marca o que importa e a barra preta de navegação fecha a página.
+ * Títulos em Oswald (o logo "ECOALERT" é condensado e pesado); texto em Roboto Slab,
+ * a serifa grossa das telas ("Mapa de Queimadas", "Deseja fazer a denúncia com:").
+ */
+.page {
+  /* Cores das telas do app */
+  --fundo: #1e3201;
+  --fundo-escuro: #142300;
+  --fundo-claro: #2a440c;
+  --verde: #3fd84a;
+  --verde-claro: #8fe68a;
+  --sobre-verde: #0b1a06;
+  --branco: #ffffff;
+  /* Texto de apoio: o branco das telas, um pouco apagado (passa de 10:1 no fundo). */
+  --texto-2: #cfdac3;
+  --linha: rgb(255 255 255 / 0.18);
+  /* Cartão das notificações e barra de navegação */
+  --cartao: #d9d9d9;
+  --cartao-texto: #141414;
+  --barra: #111111;
+
+  /* Níveis de risco: vermelho e laranja como no texto das notificações do app.
+     Os tons "claros" são para o fundo escuro; os "escuros", para o cartão cinza. */
+  --alto: #ff6a5c;
+  --alto-escuro: #b0170d;
+  --medio: #ffa83a;
+  --medio-escuro: #8a4500;
+  --baixo: var(--verde);
+  --baixo-escuro: #19661f;
+
+  --titulo: 'Oswald Variable', 'Arial Narrow', sans-serif;
+  --texto: 'Roboto Slab Variable', Georgia, serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Grade */
+  --frame: 84rem;
+  --edge: max(var(--gutter), (100% - var(--frame)) / 2);
+  --pad-y: clamp(4rem, 3rem + 6vw, 8rem);
+  --raio: 1.5rem;
+
+  background: var(--fundo);
+  color: var(--branco);
+  font-family: var(--texto);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  font-weight: 380;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  font-synthesis: none;
+}
+
+.page ::selection {
+  background: var(--verde);
+  color: var(--sobre-verde);
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}

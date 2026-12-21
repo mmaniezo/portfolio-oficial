@@ -1,0 +1,105 @@
+.dados {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.head {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.citacao {
+  max-width: 40rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--verde);
+}
+
+.citacao p {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.citacao footer {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--texto-2);
+}
+
+/* A ressalva: discreta, mas no topo, antes dos números. */
+.ressalva {
+  max-width: 40rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--texto-2);
+  border-radius: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--texto-2);
+}
+
+.graficos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.coluna {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.fatos {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--texto-2);
+}
+
+.mapa {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.mapaFigura {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.mapaFigura img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--raio);
+}
+
+.mapaTexto {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.mapaTexto p {
+  max-width: 30rem;
+  line-height: 1.55;
+}
+
+.honesto {
+  color: var(--texto-2);
+}
+
+.mapaTexto > :last-child {
+  margin-top: 1rem;
+}
+
+@media (max-width: 64rem) {
+  .graficos,
+  .mapa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

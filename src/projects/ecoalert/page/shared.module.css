@@ -1,0 +1,82 @@
+/* Peças comuns das seções: margens, escala de títulos, texto de apoio e botão do app. */
+
+.section {
+  padding: var(--pad-y) var(--edge);
+}
+
+/* Título de seção como o logo: Oswald condensado, pesado e em caixa alta. */
+.h2 {
+  max-width: 16ch;
+  font-family: var(--titulo);
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 5.5rem);
+  font-weight: 700;
+  /* 1.06: os acentos das maiúsculas (Á, Ç) não encostam na linha de cima/baixo. */
+  line-height: 1.06;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.h3 {
+  font-family: var(--titulo);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+
+/* Botão verde-claro e arredondado, como "Atendimento" e "Enviar Denúncia" no app. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  background: var(--verde-claro);
+  color: var(--sobre-verde);
+  font-family: var(--texto);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--verde);
+}
+
+/* Legenda curta embaixo de telas e imagens. */
+.legenda {
+  max-width: 34rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+
+/* Algarismos da mesma largura (contas, anos, totais). */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

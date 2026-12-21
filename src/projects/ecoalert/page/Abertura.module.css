@@ -1,0 +1,102 @@
+.hero {
+  display: grid;
+  min-height: 100svh;
+  grid-template-rows: auto 1fr;
+  overflow: clip;
+}
+
+/* A faixa verde do cabeçalho do app, com o sino à direita. */
+.faixa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem var(--edge);
+  background: linear-gradient(180deg, #34b83c, var(--verde));
+  color: var(--sobre-verde);
+}
+
+.faixa a {
+  opacity: 1;
+  font-weight: 600;
+}
+
+.sino {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  column-gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(2.5rem, 6vh, 4.5rem) var(--edge);
+}
+
+.texto {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.logo {
+  width: min(24rem, 80%);
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.contexto {
+  font-size: 1rem;
+  color: var(--texto-2);
+}
+
+.titulo {
+  max-width: 9ch;
+  font-family: var(--titulo);
+  font-size: clamp(3.25rem, 1.4rem + 6.2vw, 8rem);
+  font-weight: 700;
+  /* 1.15: a cedilha do Ç (FUMAÇA) fica longe do A da linha de baixo. */
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.apoio {
+  max-width: 32rem;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+
+.palco {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+
+/* Celular e tablet em pé: texto em cima, celular embaixo. */
+@media (max-width: 52rem) {
+  .hero {
+    min-height: 0;
+  }
+
+  .corpo {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3rem;
+  }
+}
+
+/* Tela baixa (zoom alto): a abertura deixa de ocupar a tela inteira. */
+@media (max-height: 30rem) {
+  .hero {
+    min-height: 0;
+  }
+
+  .logo {
+    width: min(15rem, 60%);
+  }
+}

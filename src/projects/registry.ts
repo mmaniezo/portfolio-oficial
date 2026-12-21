@@ -1,3 +1,4 @@
+import { ecoAlert } from './ecoalert'
 import { macrovision } from './macrovision'
 import { localizar } from './localizar'
 import { spectrumAi } from './spectrum-ai'
@@ -10,6 +11,7 @@ import type { Project, ProjectMeta } from './types'
  * Cada projeto mora na própria pasta (veja src/projects/_template).
  */
 export const projects: Project[] = [
+  ecoAlert,
   macrovision,
   localizar,
   spectrumAi,

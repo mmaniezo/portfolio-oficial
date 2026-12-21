@@ -1,0 +1,155 @@
+.frentes {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--linha);
+}
+
+/* Cada disciplina numa linha: o nome grande à esquerda, o que ela fez à direita. */
+.frente {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 0.75rem clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  border-top: 1px solid var(--linha);
+  container-type: inline-size;
+}
+
+.nome {
+  font-family: var(--titulo);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--verde);
+  overflow-wrap: anywhere;
+}
+
+.conteudo {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+/* Texto e visual lado a lado quando há espaço; a linha de Redes sempre empilha (imagens largas). */
+@container (min-width: 64rem) {
+  .frente:not([data-largo='true']) .conteudo {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(1.5rem, 3cqi, 2.5rem);
+  }
+}
+
+.texto {
+  max-width: 34rem;
+  line-height: 1.55;
+}
+
+.visual {
+  min-width: 0;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etiquetas li {
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--verde-claro);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+/* Entidades em fonte de código, como os nomes das tabelas. */
+.entidades li {
+  border-radius: 0.4rem;
+  border-color: var(--linha);
+  background: var(--fundo-escuro);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* Trecho de código: fundo escuro e fonte de código; as linhas quebram em vez de vazar. */
+.codigo {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.codigo pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.9rem;
+  background: var(--fundo-escuro);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--verde-claro);
+}
+
+/* O simulador roda no terminal: preto, como a barra do app. */
+.terminal pre {
+  background: var(--barra);
+  color: #e8e8e8;
+}
+
+.codigo figcaption {
+  font-size: 0.875rem;
+  color: var(--texto-2);
+}
+
+.imagens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.imagens figure {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.imagens img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+  background: #fff;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--verde);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  color: var(--verde);
+}
+
+@media (max-width: 52rem) {
+  .frente {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .imagens {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

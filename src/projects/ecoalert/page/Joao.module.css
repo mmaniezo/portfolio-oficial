@@ -1,0 +1,100 @@
+.joao {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.foto {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+/* Cantos bem arredondados, como o banner da tela inicial do app. */
+.foto img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--raio);
+}
+
+.texto {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.ficha {
+  font-size: 1rem;
+  color: var(--verde-claro);
+}
+
+.listas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-top: 0.5rem;
+}
+
+.rotulo {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--linha);
+  font-family: var(--titulo);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.listas > div:last-child .rotulo {
+  border-bottom-color: var(--verde);
+}
+
+.lista {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* "Hoje" com traço; "O que ele quer" com o visto verde. A diferença não é só de cor. */
+.lista li {
+  position: relative;
+  padding-left: 1.5rem;
+  line-height: 1.45;
+}
+
+.lista li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.8rem;
+  height: 2px;
+  background: var(--texto-2);
+}
+
+.quer li::before {
+  top: 0.35em;
+  width: 0.45rem;
+  height: 0.8rem;
+  border: solid var(--verde);
+  border-width: 0 3px 3px 0;
+  background: none;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 60rem) {
+  .joao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .foto {
+    max-width: 28rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .listas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
