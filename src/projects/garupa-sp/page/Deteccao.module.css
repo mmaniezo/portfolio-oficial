@@ -1,0 +1,213 @@
+.title {
+  max-width: 14em;
+}
+
+/* Os três sinais, cada um com o limiar e o sensor de onde vem. */
+.signals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  max-width: 64rem;
+  margin: clamp(2.5rem, 6svh, 4rem) 0 0;
+}
+
+.signals div {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--branco);
+}
+
+.signals dt {
+  font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1;
+}
+
+.signals dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.signals .sensor {
+  font-size: 0.9375rem;
+  color: var(--texto2);
+}
+
+.note {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  color: var(--texto2);
+}
+
+.quote {
+  max-width: 44rem;
+  margin: clamp(3.5rem, 9svh, 6rem) 0 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* Quadro de testes: resultado (marca + texto), cenário e o traçado dos dados do teste. */
+.board {
+  max-width: 64rem;
+  margin-top: clamp(3.5rem, 9svh, 6rem);
+}
+
+.tableTitle {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1;
+}
+
+.tableNote {
+  max-width: 36rem;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  color: var(--texto2);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem 1.25rem;
+  margin-top: 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--texto2);
+}
+
+.legend span::before {
+  content: '';
+  display: inline-block;
+  width: 1.25rem;
+  height: 0;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+  border-top: 2px solid;
+}
+
+.legendG::before {
+  border-color: var(--branco);
+}
+
+.legendK::before {
+  border-color: var(--teal-claro);
+}
+
+.legendL::before {
+  border-top-style: dashed !important;
+  border-color: var(--texto2);
+}
+
+.rows {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) minmax(8rem, 15rem);
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--borda);
+  color: var(--texto2);
+}
+
+.rows li:last-child {
+  border-bottom: 1px solid var(--borda);
+}
+
+.rows li[data-resultado='abre'] {
+  color: var(--branco);
+  font-weight: 700;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid currentColor;
+  border-radius: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+[data-resultado='abre'] .mark {
+  background: var(--branco);
+  color: var(--asfalto);
+}
+
+.name {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.trace {
+  width: 100%;
+  height: 3rem;
+  overflow: visible;
+}
+
+.trace polyline,
+.trace line {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.g {
+  stroke: var(--branco);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.kmh {
+  stroke: var(--teal-claro);
+  stroke-width: 2;
+}
+
+.limiar {
+  stroke: var(--texto2);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.7;
+}
+
+.after {
+  max-width: 40rem;
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  color: var(--texto2);
+}
+
+@media (max-width: 60rem) {
+  .signals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rows li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legend {
+    justify-content: flex-start;
+  }
+}

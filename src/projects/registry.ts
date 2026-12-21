@@ -1,4 +1,5 @@
 import { spectrumAi } from './spectrum-ai'
+import { garupaSp } from './garupa-sp'
 import type { Project, ProjectMeta } from './types'
 
 /**
@@ -7,6 +8,7 @@ import type { Project, ProjectMeta } from './types'
  */
 export const projects: Project[] = [
   spectrumAi,
+  garupaSp,
 ]
 
 export function findProject(slug: string | undefined): Project | undefined {

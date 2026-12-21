@@ -1,0 +1,239 @@
+.title {
+  margin-bottom: clamp(4rem, 11svh, 7.5rem);
+}
+
+/* Um momento: texto e tela lado a lado; o celular alterna de lado. */
+.step {
+  --step-phone: min(19rem, 26vw, (100svh - 6rem) * 0.4621);
+  --step-gap: clamp(2.5rem, 7vw, 7rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--step-gap);
+  align-items: center;
+  max-width: 64rem;
+}
+
+.step + .step {
+  margin-top: clamp(5rem, 15svh, 10rem);
+}
+
+.flip {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.flip .phone {
+  order: -1;
+}
+
+/* No passo invertido, o texto começa depois do celular: o horário volta para a faixa. */
+.flip .text {
+  --shift: calc(var(--step-phone) + var(--step-gap));
+}
+
+.text {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.quote {
+  max-width: 26rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.detail {
+  max-width: 26rem;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--texto2);
+}
+
+/* Ponto crítico à frente: texto, a notificação recriada e as regras. */
+.alert {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  grid-template-areas:
+    'text visual'
+    'rules rules';
+  row-gap: clamp(3rem, 7svh, 4.5rem);
+}
+
+.alert .text {
+  grid-area: text;
+}
+
+.alertVisual {
+  grid-area: visual;
+  display: grid;
+  gap: 1rem;
+}
+
+/* Notificação do Android, clara como no print do turno ativo. */
+.notification {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1.5rem;
+  background: var(--neblina);
+  color: var(--asfalto);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.7);
+}
+
+.appIcon {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.3rem;
+  border-radius: 0.8rem;
+  background: var(--asfalto);
+  object-fit: contain;
+}
+
+.notifApp {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--texto2-claro);
+}
+
+.notifApp span {
+  margin-left: 0.35rem;
+  font-weight: 400;
+}
+
+.notifTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.notifNum {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.45rem;
+  background: var(--ambar);
+  font-weight: 800;
+}
+
+/* Bipe e vibração como notação: ondas que saem de um ponto. */
+.signal {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-left: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  color: var(--ambar);
+}
+
+.waves {
+  position: relative;
+  width: 2.25rem;
+  height: 1.5rem;
+  background:
+    radial-gradient(circle at 0 50%, currentColor 0 0.2rem, transparent 0.22rem),
+    radial-gradient(
+      circle at 0 50%,
+      transparent 0 0.55rem,
+      currentColor 0.56rem 0.68rem,
+      transparent 0.7rem
+    ),
+    radial-gradient(
+      circle at 0 50%,
+      transparent 0 0.95rem,
+      currentColor 0.96rem 1.08rem,
+      transparent 1.1rem
+    ),
+    radial-gradient(
+      circle at 0 50%,
+      transparent 0 1.35rem,
+      currentColor 1.36rem 1.48rem,
+      transparent 1.5rem
+    );
+}
+
+.stopped {
+  padding-left: 0.5rem;
+  font-size: 1rem;
+  color: var(--texto2);
+}
+
+.stopped strong {
+  color: var(--branco);
+}
+
+/* Regras do alerta: valores em Overpass Mono, como placas. */
+.rules {
+  grid-area: rules;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.rules div {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--ambar);
+}
+
+.rules dt {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ambar);
+}
+
+.rules dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--texto2);
+}
+
+@media (max-width: 60rem) {
+  .step,
+  .flip,
+  .alert {
+    --step-phone: min(17rem, 78vw);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    justify-items: start;
+  }
+
+  .flip .phone {
+    order: 0;
+  }
+
+  .flip .text {
+    --shift: 0px;
+  }
+
+  .alert .text,
+  .alertVisual,
+  .rules {
+    grid-area: auto;
+  }
+
+  .alertVisual {
+    width: min(100%, 24rem);
+  }
+
+  .rules {
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  }
+}
+
+@media (max-height: 30rem) {
+  .step {
+    --step-phone: min(15rem, 62vw);
+  }
+}

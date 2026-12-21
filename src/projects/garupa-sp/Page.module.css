@@ -1,0 +1,112 @@
+/*
+ * Página do Garupa SP: a rolagem é um turno de entrega. Uma faixa tracejada (o corredor
+ * entre os carros) desce pela página toda; cada momento tem o horário na margem.
+ * Cores e fontes do manual da marca v0.2 (src/theme/colors.ts e typography.ts do app).
+ */
+.page {
+  /* Marca */
+  --asfalto: #111417;
+  --superficie: #1b2125;
+  --viseira: #2a3237;
+  --borda: #3a444a;
+  --texto2: #b7c0c5;
+  --branco: #ffffff;
+  --neblina: #f4f6f7;
+  --texto2-claro: #3d474d;
+  --divisor-claro: #dde2e4;
+  --teal: #099ba9;
+  --teal-claro: #6fd6df;
+  --teal-profundo: #06707a;
+  /* Alertas: cada um com o uso do manual */
+  --ambar: #f5a524;
+  --seguro: #15803d;
+  --seguro-claro: #3ccb7f;
+  --emergencia: #d62828;
+  --emergencia-profunda: #b31b1b;
+
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --mono: 'Overpass Mono Variable', ui-monospace, monospace;
+
+  /*
+   * Grade da faixa. Os valores com % valem em relação à largura da página, porque só
+   * são usados em filhos diretos da jornada (padding das seções e posição da faixa).
+   */
+  --frame: 88rem;
+  --edge: max(var(--gutter), (100% - var(--frame)) / 2);
+  --time-w: 5.5rem;
+  --lane-x: calc(var(--edge) + var(--time-w) + 1.25rem);
+  --to-lane: 3rem;
+  --content-x: calc(var(--lane-x) + var(--to-lane));
+  --pad-y: clamp(5rem, 14svh, 10rem);
+  --dash: 2.25rem;
+  --gap: 1.5rem;
+
+  background: var(--asfalto);
+  color: var(--branco);
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+/* Celular e tablet em pé: a faixa encosta na esquerda e o horário sobe para cima do título. */
+@media (max-width: 60rem) {
+  .page {
+    --edge: var(--gutter);
+    --lane-x: 0.875rem;
+    --to-lane: 1.5rem;
+    --pad-y: clamp(4rem, 10svh, 6rem);
+  }
+}
+
+/* A jornada: do "antes de sair" até a porta de casa. */
+.journey {
+  position: relative;
+}
+
+/* A faixa tracejada, branca a ~25%: traço longo, como a pintura do asfalto. */
+.journey::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: var(--lane-x);
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.26) 0 var(--dash),
+    transparent var(--dash) calc(var(--dash) * 1.7)
+  );
+  pointer-events: none;
+}
+
+/*
+ * O trecho teal acompanha a posição de leitura: fica preso no meio da tela enquanto a
+ * jornada passa (sticky, sem JS e sem mexer na rolagem). Mora num trilho da altura da
+ * jornada, para não escapar dela no fim.
+ */
+.riderTrack {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--lane-x) - 1px);
+  width: 4px;
+  pointer-events: none;
+}
+
+.rider {
+  position: sticky;
+  top: 52svh;
+  height: 4.5rem;
+  border-radius: 2px;
+  background: var(--teal);
+}
+
+/* Tela baixa (zoom alto): nada fica preso. */
+@media (max-height: 30rem) {
+  .riderTrack {
+    display: none;
+  }
+}

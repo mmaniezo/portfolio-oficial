@@ -1,0 +1,184 @@
+.sms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: center;
+}
+
+.text {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: start;
+}
+
+.facts {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 32rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.0625rem;
+}
+
+.facts li {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--borda);
+}
+
+.mergeFig {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 32rem;
+  margin: 0.5rem 0 0;
+}
+
+.mergeFig figcaption {
+  font-size: 1rem;
+  color: var(--texto2);
+}
+
+.mergeFig strong {
+  color: var(--branco);
+  font-weight: 700;
+}
+
+.merge {
+  width: 8.5rem;
+  height: auto;
+}
+
+.merge path {
+  fill: none;
+  stroke: var(--texto2);
+  stroke-width: 1.5;
+}
+
+.merge .mergeOut {
+  stroke: var(--branco);
+  stroke-width: 3;
+}
+
+.mergeDot {
+  fill: var(--branco);
+}
+
+/* Tela de mensagens, sem moldura de celular: só o balão que chega. */
+.phone {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--borda);
+  border-radius: 2rem;
+  background: #0c0f11;
+}
+
+.to {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--texto2);
+}
+
+/* O texto do SMS em Overpass Mono: é dado, caractere por caractere. */
+.bubble {
+  padding: 1rem 1.15rem;
+  border-radius: 1.25rem 1.25rem 1.25rem 0.35rem;
+  background: var(--viseira);
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Com acentos, cada parte do SMS ganha um tom e um número: dá para ver onde ele quebra. */
+.part[data-parte] {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.1em 0;
+  background: rgb(111 214 223 / 0.14);
+}
+
+.part[data-parte]:nth-child(even) {
+  background: rgb(245 165 36 / 0.16);
+}
+
+.part[data-parte]::before {
+  content: attr(data-parte);
+  display: inline-block;
+  margin-right: 0.35em;
+  padding: 0 0.35em;
+  border-radius: 0.25em;
+  background: var(--branco);
+  color: var(--asfalto);
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.count {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  color: var(--texto2);
+}
+
+.count strong {
+  color: var(--branco);
+}
+
+/* Dois segmentos numa linha só: rótulos curtos, que podem quebrar dentro do botão. */
+.toggle {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--borda);
+  border-radius: 1.625rem;
+  background: var(--superficie);
+}
+
+.toggle button {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  line-height: 1.2;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle button:hover {
+  color: var(--branco);
+}
+
+.toggle button[aria-pressed='true'] {
+  background: var(--branco);
+  color: var(--asfalto);
+  font-weight: 700;
+}
+
+.toggle button:focus-visible {
+  outline: 3px solid var(--teal-claro);
+  outline-offset: 2px;
+}
+
+.example {
+  font-size: 0.875rem;
+  color: var(--texto2);
+}
+
+@media (max-width: 60rem) {
+  .sms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .phone {
+    width: min(100%, 27rem);
+  }
+}

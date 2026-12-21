@@ -1,0 +1,351 @@
+/*
+ * O único vermelho grande da página: "Vermelho fica reservado para queda e SOS."
+ * Fundo EmergênciaProfunda #B31B1B, como a tela cheia da contagem no app.
+ */
+.queda {
+  --ring: min(16rem, 62vw, 36svh);
+  --lane-bg: var(--emergencia-profunda);
+  --time-color: var(--branco);
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 2.5rem var(--edge) 3rem var(--content-x);
+  background: var(--emergencia-profunda);
+  color: var(--branco);
+  transition: background-color 0.6s ease;
+}
+
+/* Cancelada ou enviada: a tela volta ao Asfalto. */
+.queda[data-estado='cancelada'],
+.queda[data-estado='enviada'] {
+  --lane-bg: var(--asfalto);
+  --time-color: var(--texto2);
+  background: var(--asfalto);
+}
+
+/* A tela inteira é o botão de cancelar (fica atrás do conteúdo). */
+.area {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.marco {
+  z-index: 1;
+  height: 1rem;
+  pointer-events: none;
+}
+
+/* Conteúdo centralizado como no app; o toque passa para a camada de trás. */
+.screen,
+.result {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(0.75rem, 2svh, 1.25rem);
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  text-align: center;
+  pointer-events: none;
+}
+
+.screen button,
+.result button {
+  pointer-events: auto;
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.125rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.25);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  visibility: hidden;
+}
+
+.selo[data-ligado] {
+  visibility: visible;
+}
+
+.bell {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.title {
+  font-size: clamp(3rem, min(9vw, 10svh), 6rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.92;
+}
+
+.text {
+  max-width: 22rem;
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  line-height: 1.4;
+}
+
+/* Anel da contagem: o arco esvazia e o número bate a cada segundo. */
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ring);
+  aspect-ratio: 1;
+  margin-block: clamp(0.5rem, 2svh, 1.25rem);
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.track,
+.arc {
+  fill: none;
+  stroke-width: 14;
+}
+
+.track {
+  stroke: rgb(255 255 255 / 0.22);
+}
+
+.arc {
+  stroke: var(--branco);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.95s linear;
+}
+
+.count {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+}
+
+.num {
+  font-size: calc(var(--ring) * 0.44);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.unit {
+  margin-top: 0.25rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+/* Ondas do app (ondas.tsx): anéis que saem do relógio enquanto o alarme toca. */
+.onda {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(255 255 255 / 0.55);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .queda[data-estado='contando'] .onda {
+    animation: onda 2s ease-out infinite;
+  }
+
+  .queda[data-estado='contando'] .onda + .onda {
+    animation-delay: 1s;
+  }
+
+  .queda[data-estado='contando'] .num {
+    animation: bate 0.4s ease-out;
+  }
+}
+
+@keyframes onda {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes bate {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* "Estou bem": branco, grande, com o verde Seguro (5:1 sobre o branco). */
+.ok {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: clamp(4.5rem, 10svh, 6rem);
+  border: 0;
+  border-radius: 1.75rem;
+  background: var(--branco);
+  color: var(--seguro);
+  font-size: clamp(1.625rem, 2.4vw, 1.875rem);
+  font-weight: 800;
+  box-shadow: 0 0.875rem 2.25rem rgb(0 0 0 / 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.ok:active {
+  transform: scale(0.97);
+}
+
+.ok:focus-visible,
+.start:focus-visible,
+.again:focus-visible {
+  outline: 3px solid var(--branco);
+  outline-offset: 4px;
+}
+
+.okIcon {
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hint {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Só com "reduzir movimento": a contagem espera um toque para começar. */
+.start {
+  min-height: 3rem;
+  margin-top: 0.75rem;
+  padding: 0 1.5rem;
+  border: 2px solid var(--branco);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--branco);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Depois: cancelada (✓ verde) ou SOS enviado (o cartão real do app). */
+.result {
+  gap: 1.25rem;
+}
+
+.safe {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: var(--seguro);
+}
+
+.safe svg {
+  width: 3rem;
+  height: 3rem;
+  fill: none;
+  stroke: var(--branco);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.resultTitle {
+  font-size: clamp(2.5rem, min(6vw, 8svh), 4.5rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.result .text {
+  color: var(--texto2);
+}
+
+/* O cartão termina no botão "Enviar SMS"; a prévia do SMS fica de fora. */
+.sosCard {
+  width: min(100%, 24rem);
+  height: auto;
+  aspect-ratio: 780 / 650;
+  object-fit: cover;
+  object-position: top;
+  /* Corta também a barra de rolagem que ficou na borda direita do print. */
+  clip-path: inset(0 1.6% 0 0 round 1.25rem);
+  border-radius: 1.25rem;
+  box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.6);
+}
+
+.again {
+  min-height: 3rem;
+  margin-top: 0.5rem;
+  padding: 0 1.5rem;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--branco);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.again:hover {
+  border-color: var(--texto2);
+}
+
+@media (max-width: 60rem) {
+  .queda {
+    padding-top: 2rem;
+  }
+
+  .marco {
+    height: auto;
+  }
+}
+
+/* Tela baixa: a seção cresce com o conteúdo, e o anel fica pela largura. */
+@media (max-height: 30rem) {
+  .queda {
+    --ring: min(13rem, 46vw);
+    min-height: 0;
+    padding-block: 2rem 3rem;
+  }
+}

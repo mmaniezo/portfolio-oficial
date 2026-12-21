@@ -1,0 +1,233 @@
+/* Casa: o tema claro do app (Neblina), texto Asfalto e teal profundo nos links. */
+.casa {
+  position: relative;
+  overflow: clip;
+  background: var(--neblina);
+  color: var(--asfalto);
+}
+
+/*
+ * O último trecho da faixa, escuro sobre o claro: sobe da porta até o topo da seção
+ * (o excesso é cortado), então sempre encosta na casinha, em qualquer altura de tela.
+ */
+.lastLane {
+  position: absolute;
+  bottom: calc(50% + 1.2rem);
+  left: calc(100% + 1.1rem);
+  width: 2px;
+  height: 60rem;
+  background: repeating-linear-gradient(
+    to top,
+    rgb(17 20 23 / 0.35) 0 var(--dash),
+    transparent var(--dash) calc(var(--dash) * 1.7)
+  );
+  pointer-events: none;
+}
+
+.arrive {
+  display: grid;
+  gap: clamp(1.5rem, 4svh, 2.5rem);
+  justify-items: start;
+}
+
+.time {
+  --time-color: #3d474d;
+}
+
+/* A casinha fica em cima da faixa, no lugar do marco. */
+.house {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 1.1rem - 1.125rem + 1px);
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-top: -1.35rem;
+  padding: 0.2rem;
+  background: var(--neblina);
+  fill: none;
+  stroke: var(--asfalto);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.title {
+  font-size: clamp(3.25rem, 9vw, 8.5rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+}
+
+.caveat {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 36rem;
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.who {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #3d474d;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(3rem, 6vw, 6rem);
+  max-width: 76rem;
+  margin-top: clamp(4rem, 10svh, 7rem);
+}
+
+.h3 {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.05;
+}
+
+/* Links: linhas largas, nome em cima e o endereço em mono (dá para ver aonde vai). */
+.links,
+.repos,
+.team {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li,
+.repos li {
+  border-top: 1px solid var(--divisor-claro);
+}
+
+.links li:last-child,
+.repos li:last-child {
+  border-bottom: 1px solid var(--divisor-claro);
+}
+
+.links a,
+.repos a {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 0.25rem;
+  transition: background-color 0.2s ease;
+}
+
+.links a:hover,
+.repos a:hover {
+  background: #e8ecee;
+}
+
+.links a:focus-visible,
+.repos a:focus-visible,
+.linkName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--teal-profundo);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.linkUrl {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: #3d474d;
+  overflow-wrap: anywhere;
+}
+
+.context {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  color: #3d474d;
+}
+
+.team li {
+  padding: 0.3rem 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.reposTitle {
+  margin-top: clamp(2.5rem, 6svh, 3.5rem);
+}
+
+.repoName {
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--teal-profundo);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.repoInfo {
+  font-size: 1rem;
+  color: #3d474d;
+}
+
+.owner {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  color: var(--asfalto);
+  white-space: nowrap;
+}
+
+.note {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: #3d474d;
+}
+
+/* Anterior e próximo, no pé da página. */
+.pager {
+  gap: 1rem;
+  max-width: 76rem;
+  margin-top: clamp(4rem, 10svh, 7rem);
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--asfalto);
+}
+
+.next {
+  justify-items: end;
+  text-align: right;
+}
+
+.pagerHint {
+  font-size: 0.9375rem;
+  color: #3d474d;
+}
+
+.pagerName {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.05;
+}
+
+@media (max-width: 60rem) {
+  .house {
+    left: calc(-1 * var(--to-lane) - 1.125rem + 1px);
+  }
+
+  .lastLane {
+    left: calc(-1 * var(--to-lane));
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 30rem) {
+  .next {
+    justify-items: start;
+    text-align: left;
+  }
+}

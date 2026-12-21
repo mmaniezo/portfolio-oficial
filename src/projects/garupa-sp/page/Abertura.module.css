@@ -1,0 +1,129 @@
+.hero {
+  --hero-phone: min(20rem, 28vw, (100svh - 8rem) * 0.4621);
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(2rem, 6vw, 7rem);
+  padding: 5.5rem var(--edge) 4rem var(--content-x);
+  isolation: isolate;
+  overflow: clip;
+}
+
+/*
+ * Aurora do app (src/components/ui/aurora.tsx): duas luzes teal no topo, uma forte à
+ * direita e outra fraca à esquerda, que respiram devagar (5,2 s).
+ */
+.aurora {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 85svh;
+  background:
+    radial-gradient(85% 62% at 92% 0%, rgb(9 155 169 / 0.3), transparent),
+    radial-gradient(60% 46% at 0% 8%, rgb(9 155 169 / 0.14), transparent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aurora {
+    animation: respirar 5.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes respirar {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* "Voltar ao portfólio" alinha com o logo e o texto, à direita da faixa (não cruza com ela). */
+.bar {
+  position: absolute;
+  top: 1.5rem;
+  left: var(--content-x);
+  right: var(--edge);
+  color: var(--texto2);
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.logo {
+  width: auto;
+  height: clamp(3rem, 7svh, 4.25rem);
+  margin-bottom: 0.5rem;
+}
+
+.context {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: var(--texto2);
+}
+
+.title {
+  max-width: 12em;
+  font-size: clamp(3.25rem, min(8.4vw, 13svh), 10rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 31rem;
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+  line-height: 1.45;
+  color: var(--texto2);
+  text-wrap: pretty;
+}
+
+.media {
+  display: grid;
+  justify-items: center;
+}
+
+@media (max-width: 60rem) {
+  .hero {
+    --hero-phone: min(17rem, 78vw);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3.5rem;
+    padding-top: 5rem;
+    padding-bottom: var(--pad-y);
+  }
+
+  .media {
+    justify-items: start;
+  }
+}
+
+/* Tablet em pé: ainda cabe o celular ao lado do texto. */
+@media (min-width: 40rem) and (max-width: 60rem) and (min-height: 40rem) {
+  .hero {
+    --hero-phone: min(15rem, 34vw);
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    align-items: center;
+  }
+
+  .title {
+    font-size: clamp(3.25rem, 9vw, 5rem);
+  }
+}
+
+@media (max-height: 30rem) {
+  .hero {
+    --hero-phone: min(16rem, 40vw);
+    min-height: 0;
+  }
+}

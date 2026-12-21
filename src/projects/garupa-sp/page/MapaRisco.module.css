@@ -1,0 +1,368 @@
+.stat {
+  max-width: 40rem;
+  margin-top: 2rem;
+  font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+  line-height: 1.45;
+  color: var(--texto2);
+}
+
+.stat strong {
+  font-weight: 700;
+  color: var(--branco);
+}
+
+.source {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--texto2);
+}
+
+/* Controles segmentados, como o Seco / Chovendo do app. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: clamp(3rem, 7svh, 4.5rem);
+}
+
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--borda);
+  border-radius: 1.625rem;
+  background: var(--superficie);
+}
+
+.seg button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto2);
+  font-weight: 600;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.seg button:hover {
+  color: var(--branco);
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--branco);
+  color: var(--asfalto);
+  font-weight: 700;
+}
+
+.seg button:focus-visible {
+  outline: 3px solid var(--teal-claro);
+  outline-offset: 2px;
+}
+
+/* Mapa à esquerda, lista à direita. */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 30rem);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+/* O mapa cabe sempre numa tela de altura (zoom alto), para dar para ver o efeito do contexto. */
+.map {
+  position: relative;
+  width: min(100%, 26rem, (100svh - 4rem) * 0.648);
+  aspect-ratio: 400 / 617.4;
+  touch-action: pan-y;
+}
+
+.map svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Silhueta do município no tom do mapa "Asfalto" do app. */
+.city {
+  fill: var(--superficie);
+  stroke: var(--borda);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+/* Célula crítica: o círculo de 400 m que o app desenha. Forma muda com o nível, não só a cor. */
+.cell {
+  fill: var(--ambar);
+  fill-opacity: 0;
+  stroke: var(--ambar);
+  stroke-width: 1.3;
+  opacity: 0;
+  transform: scale(0.2);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    fill-opacity 0.35s ease;
+}
+
+.cell[data-nivel='1'],
+.cell[data-nivel='2'] {
+  opacity: 1;
+  transform: none;
+}
+
+.cell[data-nivel='2'] {
+  fill-opacity: 1;
+}
+
+.cell[data-sobre] {
+  stroke: var(--branco);
+  stroke-width: 1.8;
+}
+
+/* Quadradinho âmbar numerado, o mesmo da lista de pontos críticos do app. */
+.marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  translate: -50% -50%;
+  border-radius: 0.3rem;
+  background: var(--ambar);
+  box-shadow: 0 0 0 2px var(--asfalto);
+  color: var(--asfalto);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.tip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: 15rem;
+  margin-top: -0.75rem;
+  padding: 0.6rem 0.8rem;
+  translate: -50% -100%;
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background: var(--viseira);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.tip[data-lado='esq'] {
+  translate: -1rem -100%;
+}
+
+.tip[data-lado='dir'] {
+  translate: calc(-100% + 1rem) -100%;
+}
+
+.tip span {
+  color: var(--texto2);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+}
+
+.summary {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--borda);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.summary .mono,
+.summary > span:first-child {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--texto2);
+}
+
+.listTitle {
+  margin-top: 1.75rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.1;
+}
+
+.listNote {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  color: var(--texto2);
+}
+
+.list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Item como o do modo Lista: número âmbar, via em negrito, distrito embaixo. */
+.list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.9rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgb(245 165 36 / 0.32);
+  border-radius: 1rem;
+  background: var(--superficie);
+}
+
+.num {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.45rem;
+  background: var(--ambar);
+  color: var(--asfalto);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.via {
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.district {
+  font-size: 0.9375rem;
+  color: var(--texto2);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: var(--texto2);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.legendFull {
+  fill: var(--ambar);
+}
+
+.legendRing {
+  fill: none;
+  stroke: var(--ambar);
+  stroke-width: 2;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  max-width: 64rem;
+  margin-top: clamp(3rem, 7svh, 4.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--borda);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--texto2);
+}
+
+.caveat {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.1;
+  color: var(--branco);
+}
+
+/* Tablet: o mapa encolhe e a lista continua ao lado. */
+@media (max-width: 60rem) {
+  .board {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Celular em pé: mapa em cima, lista embaixo. Em tela baixa (zoom), continuam lado a lado. */
+@media (max-width: 44rem) and (min-height: 30.01rem) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-height: 30rem) {
+  .board {
+    grid-template-columns: min(45%, (100svh - 4rem) * 0.648) minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .controls {
+    display: grid;
+  }
+
+  .seg {
+    width: 100%;
+  }
+
+  .seg button {
+    flex: 1 1 auto;
+    padding: 0 0.6rem;
+  }
+
+  /* As 6 faixas viram uma grade 3 × 2. */
+  .faixas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .marker {
+    width: 1.125rem;
+    height: 1.125rem;
+    font-size: 0.6875rem;
+    border-radius: 0.25rem;
+  }
+}

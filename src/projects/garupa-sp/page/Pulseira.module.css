@@ -1,0 +1,456 @@
+/* Palco preto: as únicas cores aqui são as do LED. */
+.stage {
+  --lane-bg: #000;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  grid-template-areas:
+    'head head'
+    'player player'
+    'gestures wiring';
+  gap: clamp(3rem, 7svh, 4.5rem) clamp(3rem, 6vw, 6rem);
+  align-items: start;
+  background: #000;
+}
+
+.head0 {
+  grid-area: head;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* LED e lista lado a lado. O LED acompanha a rolagem enquanto a lista passa, para cada
+   luz escolhida tocar à vista (e sem buraco preto embaixo dele). */
+.player {
+  grid-area: player;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  column-gap: inherit;
+  align-items: start;
+}
+
+.device {
+  position: sticky;
+  top: 12svh;
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 2.5rem;
+}
+
+.ledRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem 2.5rem;
+}
+
+/* O LED: apagado, uma lente escura; aceso, a cor e a luz que ela faz em volta. */
+.led {
+  flex: none;
+  width: clamp(7rem, 14vw, 10rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #262c30, #101315 70%);
+  box-shadow:
+    inset 0 0 0 2px #22292d,
+    0 0 0 0.75rem #0a0c0d;
+}
+
+.led[data-acesa='true'] {
+  background: radial-gradient(circle at 35% 30%, #fff 0, var(--led) 38%);
+  box-shadow:
+    inset 0 0 0 2px var(--led),
+    0 0 0 0.75rem #0a0c0d,
+    0 0 3rem 0.5rem var(--led),
+    0 0 8rem 2rem color-mix(in srgb, var(--led) 40%, transparent);
+}
+
+.now {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.nowName {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1;
+}
+
+.nowPattern {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--texto2);
+}
+
+.nowActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 0.25rem;
+}
+
+/* Toca o padrão escolhido outra vez (os alertas de uma vez só acabam e apagam). */
+.replay {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1.5px solid #3a444a;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--branco);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.replay:hover {
+  border-color: var(--branco);
+}
+
+.replay:focus-visible {
+  outline: 3px solid var(--branco);
+  outline-offset: 2px;
+}
+
+/* O som como notação: a etiqueta acende enquanto o buzzer toca. */
+.beepTag {
+  padding: 0.15rem 0.6rem;
+  border: 1.5px solid #3a444a;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: #8a959b; /* 6,9:1 no preto; aceso, vira branco cheio */
+}
+
+.beepTag[data-ativo='true'] {
+  border-color: var(--branco);
+  background: var(--branco);
+  color: #000;
+}
+
+/* Partitura: trilho de luz em cima, de som embaixo. */
+.score {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.lanes {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  grid-template-rows: 1.875rem 1.375rem;
+  column-gap: 0.75rem;
+}
+
+.laneName {
+  grid-column: 1;
+  align-self: center;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--texto2);
+}
+
+.laneName + .laneName {
+  align-self: end;
+  line-height: 0.85rem;
+}
+
+.plot {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.plot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rail {
+  fill: #15191c;
+}
+
+.on {
+  fill: var(--led);
+}
+
+.beep {
+  fill: var(--branco);
+}
+
+.head {
+  position: absolute;
+  top: -0.4rem;
+  bottom: -0.4rem;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--branco);
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-left: 3.25rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--texto2);
+}
+
+/* Legenda das 8 luzes: cada linha é um botão que toca o padrão. */
+.legend {
+  display: grid;
+  gap: 1rem;
+}
+
+.legendTitle {
+  font-size: 1.0625rem;
+  color: var(--texto2);
+}
+
+.lights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #22292d;
+}
+
+.lights button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.1rem 0.9rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid #22292d;
+  background: transparent;
+  color: var(--branco);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lights button:hover {
+  background: #0b0d0e;
+}
+
+.lights button:focus-visible {
+  outline: 3px solid var(--branco);
+  outline-offset: -3px;
+}
+
+/* Escolhida: fundo, borda na cor e o ponto vira anel (não depende só da cor). */
+.lights button[aria-pressed='true'] {
+  background: #111417;
+  box-shadow: inset 3px 0 0 var(--led);
+}
+
+.swatch {
+  grid-row: span 2;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--led);
+}
+
+[aria-pressed='true'] .swatch {
+  background: transparent;
+  box-shadow:
+    0 0 0 2px var(--led),
+    inset 0 0 0 3px #111417,
+    inset 0 0 0 10px var(--led);
+}
+
+/* A escolhida pisca junto com o LED: acesa, o anel se enche e brilha. */
+[aria-pressed='true'] .swatch[data-acesa='true'] {
+  background: var(--led);
+  box-shadow:
+    0 0 0 2px var(--led),
+    0 0 0.75rem 0.15rem var(--led);
+}
+
+.lightName {
+  font-weight: 700;
+}
+
+.lightPattern {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--texto2);
+}
+
+.subTitle {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1;
+}
+
+.gestures {
+  grid-area: gestures;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.gestures ul,
+.wiring ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gestures li {
+  display: grid;
+  grid-template-columns: 7rem auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid #22292d;
+  font-size: 1rem;
+  color: var(--texto2);
+}
+
+.gestures li .mono,
+.gestures li > span:nth-child(2) {
+  color: var(--branco);
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+}
+
+/* Duração do toque numa escala de 5 s. */
+.press {
+  position: relative;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: #15191c;
+}
+
+.press::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(0.75rem, calc(var(--ms) * 100%));
+  border-radius: inherit;
+  background: var(--branco);
+}
+
+/* Ligações do circuito, como uma árvore saindo do ESP32. */
+.wiring {
+  grid-area: wiring;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.wiring ul {
+  margin-left: 0.4rem;
+  border-left: 1px solid #3a444a;
+}
+
+.wiring li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.1rem 1rem;
+  padding: 0.55rem 0 0.55rem 1.25rem;
+  font-size: 1rem;
+}
+
+.wiring li::before {
+  content: '';
+  position: absolute;
+  top: 1.15rem;
+  left: 0;
+  width: 0.85rem;
+  border-top: 1px solid #3a444a;
+}
+
+.wiring li > span:first-child {
+  grid-row: span 2;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--texto2);
+  padding-top: 0.1rem;
+}
+
+.part {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.role {
+  font-size: 0.9375rem;
+  color: var(--texto2);
+}
+
+.ledMini {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #1b2125;
+  box-shadow: inset 0 0 0 1.5px #3a444a;
+}
+
+.ledMini[data-acesa='true'] {
+  background: var(--led);
+  box-shadow: 0 0 0.6rem var(--led);
+}
+
+.wokwi {
+  max-width: 30rem;
+  font-size: 1rem;
+  color: var(--texto2);
+}
+
+.wokwi a {
+  color: var(--teal-claro);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 60rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'player'
+      'gestures'
+      'wiring';
+  }
+
+  .player {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(3rem, 7svh, 4.5rem);
+  }
+
+  .device {
+    position: static;
+  }
+
+  .gestures li {
+    grid-template-columns: 4rem auto minmax(0, 1fr);
+  }
+
+  .wiring li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wiring li > span:first-child {
+    grid-row: auto;
+  }
+}
+
+/* Tela baixa (zoom alto): nada fica preso. */
+@media (max-height: 30rem) {
+  .device {
+    position: static;
+  }
+}
