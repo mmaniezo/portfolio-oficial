@@ -1,0 +1,513 @@
+/* Dentro da caixa: o azul-marinho da barra lateral do app, com o azul-claro nos detalhes. */
+.pipeline {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  background: var(--marinho);
+  color: var(--branco);
+}
+
+/* Título e apoio lado a lado na tela larga: sobra altura para a imagem e os botões. */
+.cabeca {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.cabeca .lead {
+  margin-top: 0;
+}
+
+.lead {
+  color: var(--claro-2);
+}
+
+.palco {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: start;
+}
+
+.visorColuna {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* O visor nunca passa da altura da tela: com zoom alto, a imagem cabe inteira. */
+.visor {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+  /* Abas em cima e botões embaixo também cabem na tela, mesmo com zoom alto. */
+  max-width: max(14rem, calc((100svh - 11rem) * 4 / 3));
+}
+
+/* Cantos de enquadramento em volta da imagem, como um visor de câmera. */
+.imagens {
+  --canto: 1.25rem;
+  position: relative;
+  aspect-ratio: 960 / 720;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: #000;
+  outline: 1px solid rgb(255 255 255 / 0.18);
+  outline-offset: 0.5rem;
+}
+
+.camada {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.atual {
+  z-index: 2;
+}
+
+.anterior {
+  z-index: 1;
+}
+
+.oculta {
+  z-index: 0;
+  visibility: hidden;
+}
+
+/* A troca: a imagem nova entra varrendo, da esquerda para a direita (ou ao contrário, voltando). */
+.vai {
+  animation: entra-direita 0.7s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.volta {
+  animation: entra-esquerda 0.7s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+@keyframes entra-direita {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes entra-esquerda {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* A linha do scanner acompanha a borda da varredura. */
+.varredura {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: varre 0.7s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.varredura::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--azul);
+  box-shadow: 0 0 0 1px rgb(15 12 109 / 0.4);
+}
+
+.varreduraVolta {
+  animation-name: varre-volta;
+}
+
+@keyframes varre {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes varre-volta {
+  from {
+    transform: translateX(100%);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+/* Marcações em SVG, nas coordenadas da imagem; o traço não engrossa nem afina com a escala. */
+.marcas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+}
+
+.marcas * {
+  vector-effect: non-scaling-stroke;
+}
+
+.ref {
+  fill: none;
+  stroke: var(--cv-verde);
+  stroke-width: 2.5;
+}
+
+.peca {
+  fill: rgb(67 171 255 / 0.18);
+  stroke: var(--azul);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+
+.reguaSvg line,
+.cota line {
+  stroke-width: 2;
+}
+
+.reguaSvg line {
+  stroke: var(--cv-verde);
+}
+
+.cota line {
+  stroke: var(--marinho);
+}
+
+.rotulos {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Rótulo no estilo do putText: colado acima do ponto, texto pequeno em mono. */
+.rotulo {
+  position: absolute;
+  transform: translateY(calc(-100% - 0.3rem));
+  padding: 0.05rem 0.35rem;
+  font-family: var(--mono);
+  font-size: clamp(0.6875rem, 0.6rem + 0.3vw, 0.875rem);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: var(--marinho);
+  color: var(--branco);
+}
+
+.rotuloRef {
+  background: var(--cv-verde);
+  color: #000;
+}
+
+.rotuloPeca {
+  background: var(--azul);
+  color: var(--marinho);
+}
+
+.rotuloMedida {
+  background: var(--cv-azul);
+  color: var(--branco);
+}
+
+.centro {
+  transform: translate(-50%, calc(-100% - 0.3rem));
+}
+
+.abaixo.centro {
+  transform: translateX(-50%);
+}
+
+.aDireita {
+  transform: translateY(-50%);
+}
+
+.contador {
+  font-size: 0.9375rem;
+  color: var(--claro-2);
+}
+
+.contador span:first-child {
+  color: var(--azul);
+}
+
+.navegacao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Botões no jeito do app: cantos levemente arredondados, azul-claro com texto marinho. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid rgb(255 255 255 / 0.5);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--branco);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao:hover:not([aria-disabled='true']) {
+  border-color: var(--branco);
+}
+
+.botao[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.primario {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: var(--marinho);
+}
+
+.primario:hover:not([aria-disabled='true']) {
+  border-color: var(--branco);
+  background: var(--branco);
+}
+
+.botao:focus-visible,
+.aba:focus-visible {
+  outline-color: var(--azul);
+}
+
+.painelColuna {
+  display: grid;
+  min-width: 0;
+}
+
+/*
+ * As abas: os sete passos numa linha só, por cima da imagem e da explicação, como a esteira
+ * do processamento. A ativa fica cheia; as já vistas ganham borda azul (forma e cor mudam juntas).
+ */
+.abas {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.aba {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 0.1rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.65rem 0.55rem;
+  border: 1px dashed rgb(255 255 255 / 0.5);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--claro-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.aba[data-feito='true'] {
+  border-style: solid;
+  border-color: var(--azul);
+  color: var(--branco);
+}
+
+.aba:hover {
+  border-color: var(--azul);
+  color: var(--branco);
+}
+
+.aba[aria-selected='true'] {
+  border-style: solid;
+  border-color: var(--azul);
+  background: var(--azul);
+  color: var(--marinho);
+}
+
+.abaNum {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.abaNome {
+  max-width: 100%;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-stretch: 80%;
+  line-height: 1.15;
+  overflow: hidden;
+  overflow-wrap: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.painel {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.painelTitulo {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  font-stretch: 75%;
+}
+
+.texto {
+  max-width: 32rem;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.codigo {
+  display: block;
+  max-width: 100%;
+  padding: 0.55rem 0.8rem;
+  border-left: 3px solid var(--azul);
+  background: rgb(0 0 0 / 0.28);
+  color: var(--azul);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.conta {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  padding-top: 0.25rem;
+}
+
+.equacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.55rem;
+  font-family: var(--mono);
+  font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.equacao strong {
+  padding: 0 0.35rem;
+  background: var(--azul);
+  color: var(--marinho);
+  font-weight: 700;
+}
+
+.medidas {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.medidas dt {
+  font-size: 0.875rem;
+  color: var(--claro-2);
+}
+
+.medidas dd {
+  margin: 0;
+}
+
+.miudo {
+  max-width: 32rem;
+  font-size: 0.875rem;
+  color: var(--claro-2);
+}
+
+.legenda {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: var(--claro-2);
+}
+
+.legenda li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.amostra {
+  height: 0;
+  border-top: 3px solid;
+}
+
+.amostraRef {
+  border-top-color: var(--cv-verde);
+}
+
+.amostraPeca {
+  border-top-style: dashed;
+  border-top-color: var(--azul);
+}
+
+.nota {
+  max-width: 46rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  font-size: 0.875rem;
+  color: var(--claro-2);
+}
+
+/* Tablet e menor: imagem em cima, abas e explicação embaixo. Abas só com o número. */
+@media (max-width: 60rem) {
+  .cabeca {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .palco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visor {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  .abaNome {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .aba {
+    justify-items: center;
+  }
+
+  .abaNum {
+    font-size: 0.9375rem;
+  }
+}

@@ -1,0 +1,81 @@
+/* Peças comuns das seções: margens, escala de títulos, texto de apoio e o mono do código. */
+
+.section {
+  padding: var(--pad-y) var(--edge);
+}
+
+/* Títulos condensados e pesados, como o "MACRO VISION" do logo (eixo wdth no mínimo). */
+.h2 {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 1.3rem + 5vw, 6rem);
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.h3 {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.1;
+}
+
+.lead {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 1rem + 0.45vw, 1.3125rem);
+  line-height: 1.5;
+  color: var(--tinta-2);
+  text-wrap: pretty;
+}
+
+/* Números, medidas e trechos do código: a fonte secundária do app. */
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Texto só para leitor de tela. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Link de texto sublinhado, igual em todas as seções. */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/*
+ * A régua: traços de milímetro, meio centímetro e centímetro, feitos só com gradientes.
+ * Serve de divisória entre o equipamento e o que acontece dentro da imagem.
+ */
+.regua {
+  --cm: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  height: 1.25rem;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 1px no-repeat,
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px var(--cm)) 0 0 / 100%
+      100% no-repeat,
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px calc(var(--cm) / 2)) 0
+      0 / 100% 65% no-repeat,
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px calc(var(--cm) / 10)) 0
+      0 / 100% 35% no-repeat;
+  opacity: 0.55;
+}

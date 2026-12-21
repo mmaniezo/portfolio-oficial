@@ -1,0 +1,53 @@
+/* Moldura de navegador discreta: uma barra fina e o print do app embaixo. */
+.janela {
+  overflow: hidden;
+  border: 1px solid var(--linha-forte);
+  border-radius: 0.625rem;
+  background: var(--branco);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(15 12 109 / 0.35);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--linha);
+  background: #e9ebf2;
+}
+
+.bolinhas {
+  display: flex;
+  flex: none;
+  gap: 0.3rem;
+}
+
+.bolinhas span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--linha-forte);
+}
+
+.endereco {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.1rem 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--branco);
+  color: var(--tinta-2);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tela {
+  position: relative;
+}
+
+.tela img {
+  width: 100%;
+  height: auto;
+}

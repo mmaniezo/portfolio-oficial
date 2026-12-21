@@ -1,0 +1,113 @@
+/* O fim volta ao azul-marinho da barra lateral do app, com o azul-claro nos detalhes. */
+.fim {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  background: var(--marinho);
+  color: var(--branco);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+/* O olho do logo (já branco no arquivo). */
+.simbolo {
+  width: clamp(3rem, 2.4rem + 2vw, 4.5rem);
+  height: auto;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.bloco {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1rem;
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 2px solid var(--azul);
+}
+
+.h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.pessoas {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.0625rem;
+}
+
+.nota {
+  font-size: 0.9375rem;
+  color: var(--claro-2);
+}
+
+.parceiro {
+  width: clamp(6rem, 5rem + 3vw, 8rem);
+  height: auto;
+}
+
+.repo {
+  display: grid;
+  gap: 0.2rem;
+  max-width: 100%;
+}
+
+.repoNome {
+  width: fit-content;
+  max-width: 100%;
+  font-family: var(--mono);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--azul);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+
+.repo:hover .repoNome {
+  color: var(--azul);
+}
+
+.repoDono {
+  font-size: 0.9375rem;
+  color: var(--claro-2);
+}
+
+.repoDono strong {
+  font-weight: 600;
+  color: var(--branco);
+}
+
+.fim a:focus-visible {
+  outline-color: var(--azul);
+}
+
+.pager {
+  padding-top: 2rem;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+@media (max-width: 64rem) {
+  .colunas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

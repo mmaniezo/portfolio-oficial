@@ -1,0 +1,49 @@
+/*
+ * Página do MacroVision, com a cara do próprio app (src/index.css do repositório):
+ * o fundo claro #F4F5F9, o azul-marinho #0F0C6D da barra lateral e o azul-claro #43ABFF
+ * dos botões. O marinho cobre os momentos "dentro da caixa" (o pipeline e o fim).
+ * Fontes do app: Instrument Sans (com o eixo de largura, condensada nos títulos, como o
+ * "MACRO VISION" do logo) e JetBrains Mono para números, medidas e trechos do código.
+ */
+
+.page {
+  /* Marca */
+  --marinho: #0f0c6d;
+  --marinho-2: #1d1a85;
+  --azul: #43abff;
+  --fundo: #f4f5f9;
+  --branco: #ffffff;
+  --grafite: #353535;
+  --tinta: #0f0c6d;
+  /* Texto de apoio sobre o fundo claro (contraste > 7:1). */
+  --tinta-2: #45475f;
+  --linha: #d8dae6;
+  --linha-forte: #b4b8cc;
+  /* Texto de apoio sobre o marinho. */
+  --claro-2: rgb(255 255 255 / 0.78);
+
+  /* As cores que o OpenCV desenha na imagem anotada (BGR 0,255,0 e 255,0,0). */
+  --cv-verde: #00ff00;
+  --cv-azul: #0000ff;
+
+  --fonte: 'Instrument Sans Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* Grade */
+  --wrap: 82rem;
+  --edge: max(var(--gutter), (100% - var(--wrap)) / 2);
+  --pad-y: clamp(4.5rem, 2.5rem + 7vw, 9rem);
+
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--fonte);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  font-stretch: 100%;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.page ::selection {
+  background: var(--azul);
+  color: var(--marinho);
+}

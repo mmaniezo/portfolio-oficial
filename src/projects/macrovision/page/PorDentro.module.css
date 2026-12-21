@@ -1,0 +1,159 @@
+/* Por dentro: uma linha de quatro paradas ligadas por um fio, e não um bento de cartões. */
+.porDentro {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--linha);
+}
+
+/*
+ * O fio: uma linha horizontal atravessa as quatro paradas na altura dos marcadores.
+ * Cada parada tem um quadradinho no fio (o pixel) e a seta para a próxima.
+ */
+.linha {
+  --marca: 0.875rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linha::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--marca) / 2);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--marinho);
+}
+
+.camada {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+  padding-top: calc(var(--marca) + 1.25rem);
+}
+
+.camada::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--marca);
+  height: var(--marca);
+  background: var(--azul);
+  outline: 2px solid var(--marinho);
+}
+
+/* Ponta de seta no fio, antes das paradas que recebem algo da anterior. */
+.comSeta::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--marca) / 2 - 0.4rem);
+  left: -1rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-top: 2px solid var(--marinho);
+  border-right: 2px solid var(--marinho);
+  transform: rotate(45deg);
+}
+
+.onde {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--tinta-2);
+}
+
+.nome {
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.25rem);
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 1;
+}
+
+.texto {
+  max-width: 18rem;
+  color: var(--tinta-2);
+  text-wrap: pretty;
+}
+
+.parametros {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 0.5rem;
+  background: var(--marinho);
+  color: var(--branco);
+}
+
+.parametrosTitulo {
+  font-stretch: 85%;
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+/* O valor em cima e o rótulo embaixo; os valores ficam na mesma linha mesmo com rótulo longo. */
+.lista div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: 0.2rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.valor {
+  order: -1;
+  margin: 0;
+  color: var(--azul);
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.rotulo {
+  font-size: 0.875rem;
+  color: var(--claro-2);
+}
+
+/* Estreito: o fio fica de pé, descendo pela esquerda. */
+@media (max-width: 52rem) {
+  .linha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .linha::before {
+    top: 0;
+    bottom: 0;
+    left: calc(var(--marca) / 2 - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .camada {
+    padding-top: 0;
+    padding-left: calc(var(--marca) + 1.25rem);
+  }
+
+  .comSeta::after {
+    top: -1.2rem;
+    left: calc(var(--marca) / 2 - 0.4rem);
+    transform: rotate(135deg);
+  }
+
+  .texto {
+    max-width: 30rem;
+  }
+}
