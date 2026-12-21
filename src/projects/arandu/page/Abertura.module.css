@@ -1,0 +1,123 @@
+/*
+ * Abertura em duas colunas: o texto no papel e, à direita, um cartão verde (o mesmo verde
+ * do cartão "Olá, Seu João" do app) que corre até a borda da tela, com o celular dentro.
+ */
+.hero {
+  /* O celular cabe na altura da tela, mas nunca fica pequeno demais (zoom alto). */
+  --hero-phone: min(clamp(13rem, (100svh - 9rem) * 0.462, 21rem), 30vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas:
+    'bar media'
+    'text media';
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  min-height: min(100svh, 62rem);
+  padding-left: var(--edge);
+}
+
+.bar {
+  grid-area: bar;
+  padding-top: clamp(1.25rem, 3svh, 2rem);
+  color: var(--tinta);
+}
+
+.text {
+  grid-area: text;
+  align-self: center;
+  padding: clamp(2.5rem, 6svh, 4rem) 0 clamp(3rem, 8svh, 5rem);
+}
+
+.logo {
+  width: clamp(8.5rem, 13vw, 11rem);
+  height: auto;
+}
+
+.context {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--tinta2);
+}
+
+.title {
+  max-width: 15ch;
+  margin-top: clamp(1.5rem, 4svh, 2.5rem);
+  font-size: clamp(2.375rem, 5.6vw, 5.25rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 33rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--tinta2);
+  text-wrap: pretty;
+}
+
+/* Verbete de dicionário: o nome do projeto e o que ele quer dizer. */
+.word {
+  max-width: 33rem;
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--tinta);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 300;
+}
+
+.word dfn {
+  font-style: normal;
+  font-weight: 900;
+  font-stretch: 112%;
+}
+
+/* Cartão verde até a borda direita da tela. */
+.media {
+  grid-area: media;
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 6svh, 4rem) clamp(1.5rem, 4vw, 4rem);
+  border-radius: 0 0 0 2.5rem;
+  background: var(--verde);
+}
+
+/* Celular e tablet em pé: uma coluna; o cartão verde vira uma faixa com o celular. */
+@media (max-width: 46rem) {
+  .hero {
+    --hero-phone: min(17rem, 72vw);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'bar'
+      'text'
+      'media';
+    grid-template-rows: auto auto auto;
+    min-height: 0;
+    padding-right: var(--edge);
+  }
+
+  .text {
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .media {
+    margin-left: calc(-1 * var(--edge));
+    margin-right: calc(-1 * var(--edge));
+    border-radius: 0;
+    padding: 2.5rem var(--edge);
+  }
+}
+
+/* Tela baixa (zoom alto): sem altura mínima, o celular menor. */
+@media (max-height: 30rem) {
+  .hero {
+    --hero-phone: 12rem;
+    min-height: 0;
+  }
+}

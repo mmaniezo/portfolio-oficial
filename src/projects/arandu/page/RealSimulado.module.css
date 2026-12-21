@@ -1,0 +1,93 @@
+/* Caderno de campo: título e o histórico à esquerda, três listas à direita, cada uma com a sua marca. */
+.real {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.phone {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
+}
+
+.phone figcaption {
+  font-size: 0.9375rem;
+  color: var(--tinta2);
+}
+
+.grupos {
+  display: grid;
+  gap: clamp(2rem, 4vw, 2.75rem);
+}
+
+.grupo {
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--tinta);
+}
+
+/* A visão fica num fio tracejado: é plano, não código. */
+.grupo[data-estado='visao'] {
+  border-top-style: dashed;
+}
+
+.grupoTitulo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 900;
+  font-stretch: 108%;
+  line-height: 1.2;
+}
+
+.marca {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.grupo[data-estado='real'] .marca {
+  color: var(--verde-texto);
+}
+
+.itens {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  padding: 0 0 0 2.45rem;
+  list-style: none;
+}
+
+.itens li {
+  position: relative;
+  text-wrap: pretty;
+}
+
+.itens li::before {
+  content: '';
+  position: absolute;
+  top: 0.8em;
+  left: -1.2rem;
+  width: 0.6rem;
+  height: 2px;
+  background: var(--tinta2);
+}
+
+/* A visão em itálico, como anotação a lápis. */
+.grupo[data-estado='visao'] .itens {
+  font-style: italic;
+  color: var(--tinta2);
+}
+
+@media (max-width: 56rem) {
+  .real {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .phone {
+    justify-items: center;
+  }
+}

@@ -1,0 +1,209 @@
+/* Índice de almanaque: uma linha por repositório, nome à esquerda, conteúdo à direita. */
+.disciplinas {
+  background: var(--superficie);
+}
+
+.list {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  border-bottom: 2px solid var(--tinta);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  padding: clamp(1.75rem, 4vw, 2.75rem) 0;
+  border-top: 2px solid var(--tinta);
+}
+
+/* O repositório do Rafael ganha o fundo verde-claro, dentro da coluna (os fios seguem alinhados). */
+.item[data-destaque='true'] {
+  padding-left: clamp(1rem, 2.5vw, 2rem);
+  padding-right: clamp(1rem, 2.5vw, 2rem);
+  background: var(--verde-claro);
+}
+
+.itemHead {
+  min-width: 0;
+}
+
+.repo {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+}
+
+.repo a {
+  border-bottom: 1px solid currentColor;
+  overflow-wrap: anywhere;
+}
+
+.repo a:hover {
+  border-bottom-width: 2px;
+}
+
+.rafael {
+  padding: 0 0.55rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.stack {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--tinta2);
+}
+
+.itemBody {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  max-width: 50rem;
+}
+
+.itemBody > p {
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+
+.itemBody a {
+  border-bottom: 1px solid currentColor;
+}
+
+.small {
+  font-size: 0.9375rem;
+  color: var(--tinta2);
+}
+
+/* A ressalva do dataset sintético, marcada com um fio à esquerda. */
+.aviso {
+  padding-left: 1rem;
+  border-left: 0.3rem solid var(--tinta);
+  font-weight: 700;
+}
+
+/* ---------- Tabela da API ---------- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.caption {
+  padding-bottom: 0.6rem;
+  font-weight: 800;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--borda);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--tinta);
+  font-weight: 700;
+  color: var(--tinta2);
+}
+
+.table tbody th {
+  font-weight: 800;
+}
+
+.rowInfo {
+  display: block;
+  font-weight: 400;
+  color: var(--tinta2);
+}
+
+.final {
+  font-weight: 900;
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.seloIcone {
+  --icone-fundo: #fff;
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.selo[data-risco='baixo'] .seloIcone {
+  color: var(--verde-texto);
+}
+
+.selo[data-risco='moderado'] .seloIcone {
+  color: #b38600;
+}
+
+.selo[data-risco='alto'] .seloIcone {
+  color: #c5402a;
+}
+
+/* ---------- Fecho ---------- */
+
+.closing {
+  max-width: 34rem;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+@media (max-width: 52rem) {
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Celular: cada lavoura vira um bloco, com o nome do avaliador antes do selo. */
+@media (max-width: 36rem) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .table tbody th {
+    grid-column: 1 / -1;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.25rem 0.5rem 0.25rem 0;
+    border: 0;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--tinta2);
+  }
+}

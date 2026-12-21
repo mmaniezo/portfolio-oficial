@@ -1,4 +1,5 @@
 import { spectrumAi } from './spectrum-ai'
+import { arandu } from './arandu'
 import { garupaSp } from './garupa-sp'
 import type { Project, ProjectMeta } from './types'
 
@@ -8,6 +9,7 @@ import type { Project, ProjectMeta } from './types'
  */
 export const projects: Project[] = [
   spectrumAi,
+  arandu,
   garupaSp,
 ]
 

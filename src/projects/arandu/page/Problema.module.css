@@ -1,0 +1,129 @@
+.problema {
+  border-top: 2px solid var(--tinta);
+}
+
+/* As duas realidades lado a lado, separadas por um fio grosso. */
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+.side {
+  padding: 1.75rem clamp(1rem, 3vw, 2.5rem) 2rem 0;
+}
+
+.side + .side {
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+  border-left: 2px solid var(--tinta);
+}
+
+.sideTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tinta2);
+}
+
+.tools {
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  font-stretch: 106%;
+  line-height: 1.25;
+}
+
+/* O sítio tem menos ferramentas: o mesmo peso, só que em tom de lápis. */
+.small .tools {
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Fecho: o número à esquerda e a citação à direita, alinhados às colunas de cima. */
+.fecho {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.numero {
+  grid-area: 1 / 1;
+  display: grid;
+  padding-right: clamp(1rem, 3vw, 2.5rem);
+}
+
+.numeroPre {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tinta2);
+}
+
+/* O único número grande da seção, em letreiro. */
+.numeroValor {
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.numeroTexto {
+  max-width: 24rem;
+  margin-top: 0.75rem;
+  color: var(--tinta2);
+  text-wrap: pretty;
+}
+
+.citacao {
+  grid-area: 1 / 2;
+  margin: 0;
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+}
+
+.quote {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.source {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--tinta2);
+}
+
+.source cite {
+  font-style: normal;
+  font-weight: 700;
+}
+
+@media (max-width: 36rem) {
+  .compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side + .side {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 2px solid var(--tinta);
+  }
+
+  /* Empilhado: a citação (ela fala do sítio, logo acima) e depois o número, na ordem do código. */
+  .fecho {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .citacao,
+  .numero {
+    grid-area: auto;
+    padding-inline: 0;
+  }
+}

@@ -1,0 +1,87 @@
+.mapa {
+  margin: 0;
+}
+
+.frame {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--borda);
+  border-radius: 0.875rem;
+  overflow: hidden;
+  background: #e8f0e3;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+}
+
+.road {
+  fill: none;
+  stroke: #f6f8f5;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.fence {
+  fill: none;
+  stroke: #cfdcc8;
+  stroke-width: 0.6;
+  stroke-dasharray: 1.5 1.5;
+}
+
+.cell {
+  transition: fill 0.35s ease;
+}
+
+.outline {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.caption {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+
+/* O aviso de "simulado", como a etiqueta do mapa no app. */
+.tag {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--tinta2);
+}
+
+.legend > span:first-child,
+.legend > span:last-child {
+  flex: none;
+}
+
+.bar {
+  display: flex;
+  flex: 1;
+  min-width: 3rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar span {
+  flex: 1;
+}
+
+/* Menos movimento: a cor troca na hora, sem a varredura. */
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+}

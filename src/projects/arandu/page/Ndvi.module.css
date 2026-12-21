@@ -1,0 +1,380 @@
+/* NDVI: um pequeno laboratório. As bandas à esquerda, a conta e a régua à direita. */
+.ndvi {
+  border-bottom: 2px solid var(--tinta);
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  grid-template-areas:
+    'controls result'
+    'presets result';
+  grid-template-rows: auto 1fr;
+  gap: 1.75rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* ---------- Bandas ---------- */
+
+.controls {
+  grid-area: controls;
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
+}
+
+.banda[data-tipo='red'] {
+  --banda: var(--vermelho);
+}
+
+/* O infravermelho não tem cor visível: vai na tinta escura. */
+.banda[data-tipo='nir'] {
+  --banda: var(--tinta);
+}
+
+.bandaNome {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-weight: 700;
+}
+
+.bandaValor {
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.banda input {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0.25rem 0 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.banda input::-webkit-slider-runnable-track {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--banda) 0 var(--fill), var(--borda) var(--fill) 100%);
+}
+
+.banda input::-moz-range-track {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--banda) 0 var(--fill), var(--borda) var(--fill) 100%);
+}
+
+.banda input::-webkit-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.5rem;
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--superficie);
+  appearance: none;
+}
+
+.banda input::-moz-range-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--superficie);
+}
+
+.banda input:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+}
+
+/* ---------- Leituras do CSV ---------- */
+
+.presets {
+  grid-area: presets;
+  align-self: start;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borda);
+}
+
+.presetsTitulo {
+  font-weight: 700;
+}
+
+.presets ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.presets button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--borda);
+  border-radius: 0.75rem;
+  background: var(--superficie);
+  color: var(--tinta);
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.presets button:hover {
+  border-color: var(--tinta2);
+}
+
+.presets button[aria-pressed='true'] {
+  border-color: var(--tinta);
+  box-shadow: inset 0 0 0 1px var(--tinta);
+}
+
+.presetData {
+  font-weight: 800;
+}
+
+.presetValores {
+  color: var(--tinta2);
+}
+
+.presetsNota {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--tinta2);
+}
+
+/* ---------- Resultado ---------- */
+
+.result {
+  grid-area: result;
+  min-width: 0;
+}
+
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.formulaNome {
+  font-weight: 900;
+  font-stretch: 112%;
+}
+
+.fraction {
+  display: inline-grid;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fraction span:first-child {
+  padding: 0 0.25em 0.15em;
+  border-bottom: 2px solid currentColor;
+}
+
+.fraction span:last-child {
+  padding-top: 0.15em;
+}
+
+.igual {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+.valor {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Régua de −1 a 1 com as três faixas do console. */
+.regua {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+.trilho {
+  position: relative;
+  height: 2.75rem;
+}
+
+.zona {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--tinta);
+  border: 2px solid var(--papel);
+}
+
+.zona[data-faixa='critico'] {
+  border-radius: 0.6rem 0 0 0.6rem;
+  background: var(--vermelho-claro);
+}
+
+.zona[data-faixa='atencao'] {
+  background: var(--amarelo-claro);
+}
+
+.zona[data-faixa='ok'] {
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: var(--verde-claro);
+}
+
+/* A faixa da leitura atual ganha a cor cheia e o nome em negrito pesado. */
+.zona[data-ativa='true'] {
+  font-weight: 900;
+}
+
+/* Vermelho um pouco mais escuro com texto branco: a tinta sobre o vermelho do app não passa. */
+.zona[data-faixa='critico'][data-ativa='true'] {
+  background: #c5402a;
+  color: #fff;
+}
+
+.zona[data-faixa='atencao'][data-ativa='true'] {
+  background: var(--amarelo);
+}
+
+.zona[data-faixa='ok'][data-ativa='true'] {
+  background: var(--verde);
+}
+
+.marcador {
+  position: absolute;
+  top: -0.6rem;
+  bottom: -0.6rem;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--tinta);
+}
+
+.marcador::before {
+  content: '';
+  position: absolute;
+  top: -0.3rem;
+  left: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-left: -0.45rem;
+  border-radius: 50%;
+  background: var(--tinta);
+}
+
+.ticks {
+  position: relative;
+  height: 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--tinta2);
+}
+
+.ticks span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.ticks span:first-child {
+  transform: none;
+}
+
+.ticks span:last-child {
+  transform: translateX(-100%);
+}
+
+/* A mensagem que o console imprime, com a barra da faixa ao lado. */
+.mensagem {
+  margin-top: 1.5rem;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 0.4rem solid var(--faixa);
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.mensagem[data-faixa='critico'] {
+  --faixa: var(--vermelho);
+}
+
+.mensagem[data-faixa='atencao'] {
+  --faixa: var(--amarelo);
+}
+
+.mensagem[data-faixa='ok'] {
+  --faixa: var(--verde);
+}
+
+.regra {
+  max-width: 36rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--tinta2);
+}
+
+/*
+ * Uma coluna: as leituras do CSV vêm antes do resultado, em botões curtos só com a data,
+ * para que tocar numa delas mude o número logo abaixo, à vista.
+ */
+@media (max-width: 56rem) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'controls'
+      'presets'
+      'result';
+    grid-template-rows: auto;
+  }
+
+  .presets ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .presets li {
+    flex: 1 1 auto;
+  }
+
+  .presets button {
+    position: relative;
+    justify-content: center;
+    min-height: 2.75rem;
+  }
+
+  /* Os valores continuam no nome do botão para o leitor de tela; os controles já os mostram. */
+  .presetValores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Em tela estreita, o nome da faixa estreita não cabe: fica só nas marcas e na mensagem. */
+@media (max-width: 34rem) {
+  .zona {
+    font-size: 0;
+  }
+}

@@ -1,0 +1,42 @@
+/*
+ * Página do Arandu: o calor do app, não um painel de agritech.
+ * Cores de src/theme/index.ts do app; Merriweather (a fonte do app) em tudo,
+ * com títulos pesados e largos, como letreiro de feira ou capa de almanaque.
+ */
+.page {
+  --verde: #60c77b;
+  --verde-escuro: #3fa85c;
+  /* Verde para texto sobre claro (o #3fa85c não passa no contraste). */
+  --verde-texto: #2e7d46;
+  --verde-claro: #e4f6e9;
+  --amarelo: #f2b705;
+  --amarelo-claro: #fdf4d9;
+  --vermelho: #e5533c;
+  --vermelho-claro: #fbe5e0;
+  --papel: #f6f8f5;
+  --superficie: #ffffff;
+  --borda: #e2e8e0;
+  --tinta: #1f2a24;
+  /* O #6b7a70 do app fica abaixo de 4,5:1 no papel; este é o mesmo tom, mais escuro. */
+  --tinta2: #4f5e54;
+
+  --serif: 'Merriweather Variable', Georgia, serif;
+  --frame: 84rem;
+  --edge: max(var(--gutter), (100% - var(--frame)) / 2);
+  --pad-y: clamp(4.5rem, 12svh, 9rem);
+
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  font-stretch: 100%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.7;
+  /* Se faltar uma face, aparece o erro em vez de um itálico ou negrito falsos. */
+  font-synthesis: none;
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
