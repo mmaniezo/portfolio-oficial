@@ -1,0 +1,250 @@
+.secao {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  background: var(--papel);
+}
+
+.texto {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 52rem;
+}
+
+/* PC: o título à esquerda e o texto de apoio à direita, sem deixar meia seção vazia. */
+@media (min-width: 72.0625rem) {
+  .texto {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    align-items: end;
+    column-gap: 4rem;
+    max-width: none;
+  }
+}
+
+/*
+ * Organizador | banco | Visitante. Os passos em cima; embaixo as telas, que se encostam na
+ * seta do banco no meio: o ponto sai de um lado e chega no outro.
+ */
+.lados {
+  /* Grandes o bastante para ler a interface real dos apps no PC. */
+  --tela-w: clamp(11rem, 18vw, 19rem);
+  --tela-h: calc(var(--tela-w) * 1688 / 780);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    'org banco vis'
+    'org banco vis';
+  column-gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.lado:first-child {
+  grid-area: org;
+}
+
+.lado:nth-child(2) {
+  grid-area: vis;
+}
+
+.lado {
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 2.5rem;
+  min-width: 0;
+}
+
+.telas {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* A tela do organizador encosta na seta; as do visitante saem dela. */
+.lado:first-child .telas {
+  justify-content: flex-end;
+}
+
+.tela {
+  width: var(--tela-w);
+  height: auto;
+  border-radius: calc(var(--tela-w) * 0.09);
+  box-shadow:
+    0 0 0 1px rgb(8 4 80 / 0.12),
+    0 1.5rem 3rem -1.5rem rgb(8 4 80 / 0.45);
+}
+
+/* Duas telas: a segunda (o passo seguinte) vem ao lado e mais abaixo, sem cobrir o logo. */
+.tela + .tela {
+  position: relative;
+  margin-top: 3rem;
+  margin-left: 0.75rem;
+}
+
+.passos {
+  order: -1;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  max-width: 26rem;
+}
+
+.passos h3 {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.papel {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--marinho-2);
+}
+
+/* Passos numerados: aqui é mesmo uma sequência. */
+.passos ol {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.passos li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  counter-increment: passo;
+  line-height: 1.45;
+}
+
+.passos li::before {
+  content: counter(passo);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--pino);
+  color: var(--marinho);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* O banco no meio, com a seta dos pontos indo do organizador para o visitante. */
+.banco {
+  grid-area: banco;
+  grid-row: 2;
+  align-self: start;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-top: calc(var(--tela-h) / 2 - 1rem);
+  text-align: center;
+}
+
+.banco p {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.9375rem;
+  color: var(--marinho-2);
+}
+
+.banco strong {
+  font-size: 1.0625rem;
+  color: var(--marinho);
+}
+
+.banco code {
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--marinho);
+}
+
+.bancoSeta {
+  position: relative;
+  width: clamp(4rem, 7vw, 7rem);
+  height: 2px;
+  background: var(--marinho);
+}
+
+.bancoSeta::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-top: 2px solid var(--marinho);
+  border-right: 2px solid var(--marinho);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.legenda {
+  max-width: 40rem;
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: var(--marinho-2);
+}
+
+/* Tela média: um app por linha, passos à esquerda e telas à direita; o banco entre eles. */
+@media (max-width: 72rem) {
+  .lados {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: 'org' 'banco' 'vis';
+    row-gap: 2rem;
+  }
+
+  .lado {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .lado:first-child .telas {
+    justify-content: flex-start;
+  }
+
+  .banco {
+    grid-row: auto;
+    justify-self: start;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding-left: 0.75rem;
+    text-align: left;
+  }
+
+  .bancoSeta {
+    width: 2px;
+    height: 3.5rem;
+  }
+
+  .bancoSeta::after {
+    right: auto;
+    top: auto;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}
+
+/* Celular: passos em cima, telas embaixo. */
+@media (max-width: 40rem) {
+  .lados {
+    --tela-w: 10.5rem;
+  }
+
+  /* As duas telas do visitante cabem lado a lado em qualquer largura. */
+  .tela {
+    max-width: calc(50% - 0.375rem);
+  }
+
+  .lado {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+}

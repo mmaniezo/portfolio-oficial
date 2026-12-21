@@ -1,0 +1,87 @@
+/* Visor à esquerda, texto à direita: o contrário do prêmio, logo acima. */
+.secao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: center;
+  padding-top: 0;
+}
+
+.visor {
+  --video-h: min(78svh, 42rem);
+  padding: 1.25rem;
+}
+
+.video {
+  width: auto;
+  height: var(--video-h);
+  aspect-ratio: 352 / 764;
+  border-radius: 0.75rem;
+  background: var(--camera-2);
+  object-fit: cover;
+}
+
+/* Pausar e tocar: no canto do visor, sempre ao alcance. */
+.controle {
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.7);
+  color: #fff;
+  cursor: pointer;
+}
+
+.controle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.controle:focus-visible {
+  outline-color: var(--turquesa);
+}
+
+.texto {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 34rem;
+}
+
+.legenda {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--camera-texto);
+}
+
+.apoio {
+  color: var(--camera-texto-2);
+}
+
+@media (max-width: 52rem) {
+  .secao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visor {
+    --video-h: min(70svh, 36rem);
+    justify-self: center;
+  }
+
+  .texto {
+    order: -1;
+  }
+}
+
+/* Tela baixa (zoom alto): o vídeo encolhe junto. */
+@media (max-height: 30rem) {
+  .visor {
+    --video-h: 85svh;
+  }
+}

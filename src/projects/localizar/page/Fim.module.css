@@ -1,0 +1,163 @@
+/* O fim volta ao azul-marinho do logo, com o verde do pino nos detalhes. */
+.fim {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  background: var(--marinho);
+  color: #fff;
+}
+
+.topo {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+.logo {
+  width: auto;
+  height: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+}
+
+.titulo {
+  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.bloco {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--pino);
+}
+
+.h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.pessoas {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.125rem;
+  font-weight: 300;
+}
+
+.orientacao {
+  color: rgb(255 255 255 / 0.78);
+}
+
+.orientacao strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.links {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.linkNome {
+  width: fit-content;
+  max-width: 100%;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--pino);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+
+.links a:hover .linkNome {
+  color: var(--pino);
+}
+
+.linkUrl {
+  font-size: 0.9375rem;
+  font-weight: 300;
+  color: rgb(255 255 255 / 0.78);
+  overflow-wrap: anywhere;
+}
+
+.linkUrl strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.fim a:focus-visible {
+  outline-color: var(--pino);
+}
+
+/* Anterior / próximo */
+.pager {
+  gap: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.anterior,
+.proximo {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.proximo {
+  text-align: right;
+}
+
+.dica {
+  font-size: 0.9375rem;
+  color: rgb(255 255 255 / 0.78);
+}
+
+.nome {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.anterior:hover .nome,
+.proximo:hover .nome {
+  color: var(--pino);
+}
+
+@media (max-width: 64rem) {
+  .colunas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .blocoRepos {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 36rem) {
+  .colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .proximo {
+    text-align: left;
+  }
+}

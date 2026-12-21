@@ -1,0 +1,512 @@
+.secao {
+  display: grid;
+  grid-template-columns: minmax(18rem, 30rem) minmax(0, 1fr);
+  grid-template-areas:
+    'texto cena'
+    'controles cena';
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  row-gap: 2.5rem;
+}
+
+.texto {
+  grid-area: texto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.texto h2 {
+  font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.75rem);
+}
+
+/* A mesa só agrupa no código: no layout, controles e cena vão direto para a grade. */
+.mesa {
+  display: contents;
+}
+
+.controles {
+  grid-area: controles;
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+/* Alternância de modo: duas metades de um mesmo trilho. */
+.modos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 1px var(--linha-forte);
+}
+
+.modos button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--marinho-2);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.modos button:focus-visible,
+.chips button:focus-visible {
+  outline-color: var(--marinho);
+}
+
+.modos button[aria-pressed='true'] {
+  background: var(--marinho);
+  color: #fff;
+  font-weight: 700;
+}
+
+.painel {
+  display: grid;
+  gap: 1rem;
+}
+
+.dica {
+  font-size: 0.9375rem;
+  color: var(--marinho-2);
+}
+
+.lista {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada ponto: um botão largo que vira registro (com as coordenadas) depois de marcado. */
+.marcar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 1rem 0.6rem 0.6rem;
+  border: 1px solid var(--linha-forte);
+  border-radius: 0.875rem;
+  background: var(--papel);
+  color: var(--marinho);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.marcar:hover {
+  border-color: var(--marinho);
+}
+
+.marcar[aria-disabled='true'] {
+  border-color: transparent;
+  background: rgb(5 213 69 / 0.12);
+  cursor: default;
+}
+
+.marcarIcone {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--pino);
+  color: var(--marinho);
+}
+
+.marcarIcone svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.marcarNome {
+  font-weight: 600;
+}
+
+.coord {
+  grid-column: 2;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--marinho-2);
+  word-spacing: 0.35em;
+}
+
+.limpar {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--marinho);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--marinho);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.limpar:hover {
+  background: var(--marinho);
+  color: #fff;
+}
+
+.limpar[aria-disabled='true'] {
+  border-color: var(--linha-forte);
+  color: var(--marinho-2);
+  background: transparent;
+  cursor: default;
+}
+
+.vazio {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px dashed var(--linha-forte);
+  border-radius: 0.875rem;
+}
+
+.vazio p {
+  font-weight: 500;
+}
+
+/* Escolha do ponto no modo Visitante: como o select "Todos os pontos" do app. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--linha-forte);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--marinho);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chips button[aria-pressed='true'] {
+  border-color: var(--marinho);
+  background: var(--marinho);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Marca de escolhido que não depende só da cor. */
+.chips button[aria-pressed='true']::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--pino);
+}
+
+.nota {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: var(--marinho-2);
+}
+
+/* A cena */
+.cena {
+  grid-area: cena;
+  align-self: center;
+  position: relative;
+  margin: 0;
+  container-type: inline-size;
+}
+
+/* Contador, como o "Pontos Criados" do painel do Admin. */
+.contador {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  display: grid;
+  line-height: 1.1;
+}
+
+.contador span {
+  font-size: 0.875rem;
+  color: var(--marinho-2);
+}
+
+.contador strong {
+  font-size: clamp(2rem, 6cqi, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.quadro {
+  position: relative;
+}
+
+.quadro svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chao {
+  fill: var(--papel);
+}
+
+.grade {
+  fill: none;
+  stroke: var(--linha);
+  stroke-width: 1;
+}
+
+.eixos line {
+  stroke: var(--marinho);
+  stroke-opacity: 0.55;
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+}
+
+.caixa polygon {
+  stroke: var(--marinho);
+  stroke-opacity: 0.28;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.topo {
+  fill: #eceff8;
+}
+
+.faceZ {
+  fill: #d7dcec;
+}
+
+.faceX {
+  fill: #c4cbe1;
+}
+
+.poste {
+  stroke: var(--marinho);
+  stroke-width: 2.5;
+}
+
+.placa {
+  fill: #fff;
+  stroke: var(--marinho);
+  stroke-width: 0.04;
+}
+
+.qr {
+  fill: var(--marinho);
+}
+
+.origem {
+  fill: var(--pino);
+  stroke: var(--marinho);
+  stroke-width: 1.5;
+}
+
+/* Pontos marcados no chão pelo organizador. */
+.carimbo circle {
+  fill: none;
+  stroke: var(--pino-escuro);
+  stroke-width: 0.07;
+}
+
+.carimbo .carimboCentro {
+  fill: var(--pino-escuro);
+  stroke: none;
+}
+
+/* O retículo do hit-test: um anel verde que desliza até o ponto em foco. */
+.mira {
+  transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.mira circle {
+  fill: rgb(5 213 69 / 0.16);
+  stroke: var(--pino);
+  stroke-width: 0.11;
+}
+
+.sombra {
+  fill: var(--marinho);
+  fill-opacity: 0.18;
+}
+
+/* Rótulos em HTML: tamanho acompanha a largura da cena. */
+.rotuloOrigem,
+.rotuloCoord,
+.rotuloNome {
+  position: absolute;
+  font-size: clamp(0.75rem, 2.3cqi, 0.9375rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Letras dos eixos x e z: centradas na ponta de cada eixo. */
+.rotuloEixo {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(0.75rem, 2.3cqi, 0.9375rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--marinho);
+  pointer-events: none;
+}
+
+.rotuloOrigem {
+  transform: translate(-50%, -100%);
+  padding: 0.15em 0.5em;
+  border-radius: 0.4em;
+  background: var(--marinho);
+  color: #fff;
+  font-weight: 600;
+}
+
+.rotuloCoord {
+  display: flex;
+  gap: 0.6em;
+  padding: 0.2em 0.55em;
+  border: 1px solid var(--linha-forte);
+  border-radius: 0.4em;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--marinho);
+  font-weight: 500;
+}
+
+/* A etiqueta do app: fundo escuro translúcido e texto branco em negrito. */
+.rotuloNome {
+  transform: translate(-50%, -100%);
+  padding: 0.3em 0.7em;
+  border-radius: 0.5em;
+  background: rgb(0 0 0 / 0.7);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* As coordenadas saem para fora da cena (longe da placa do QR, que fica no meio). */
+.rotuloCoord[data-lado='esquerda'] {
+  transform: translate(-85%, 0);
+}
+
+.rotuloCoord[data-lado='direita'] {
+  transform: translate(-15%, 0);
+}
+
+/*
+ * Cena estreita: só o último ponto mostra as coordenadas na cena (empilhadas), para não
+ * encavalar. A lista ao lado da cena mostra as de todos.
+ */
+@container (max-width: 44rem) {
+  .rotuloCoord {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .rotuloCoord:not([data-ultimo]) {
+    display: none;
+  }
+}
+
+/* Os pinos "nascem" do chão ao trocar para o modo Visitante (resposta ao clique). */
+@media (prefers-reduced-motion: no-preference) {
+  .pino {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: nascer 0.45s cubic-bezier(0.3, 1.3, 0.6, 1) both;
+  }
+
+  .rotuloNome {
+    animation: surgir 0.3s ease-out both;
+  }
+
+  .carimbo {
+    animation: surgir 0.3s ease-out both;
+  }
+}
+
+@keyframes nascer {
+  from {
+    scale: 0.2;
+    opacity: 0;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Celular e tablet: texto, troca de modo, cena, depois a lista. */
+@media (max-width: 60rem) {
+  .secao {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    grid-template-rows: none;
+  }
+
+  .texto,
+  .cena {
+    grid-area: auto;
+  }
+
+  .controles {
+    display: contents;
+  }
+
+  .modos {
+    order: 1;
+    max-width: 26rem;
+  }
+
+  /*
+   * A cena fica presa no topo enquanto a pessoa desce pela lista de pontos: o retículo e o
+   * carimbo de cada toque continuam à vista. O fundo vai de borda a borda e cobre a lista.
+   */
+  .cena {
+    order: 2;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    margin-inline: calc(-1 * var(--edge));
+    padding: 0.75rem var(--edge) 0.5rem;
+    background: var(--nevoa);
+    box-shadow: 0 1px 0 var(--linha);
+  }
+
+  .contador {
+    top: 0.75rem;
+    left: var(--edge);
+  }
+
+  .painel {
+    order: 3;
+  }
+
+  .nota {
+    order: 4;
+  }
+}
+
+/* Tela baixa (zoom alto): nada fica preso, tudo flui. */
+@media (max-height: 30rem) {
+  .cena {
+    position: relative;
+  }
+}

@@ -1,0 +1,145 @@
+.secao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-areas:
+    'texto ficha'
+    'baixo ficha';
+  column-gap: clamp(2rem, 6vw, 6rem);
+  row-gap: 3rem;
+  align-items: start;
+  border-top: 1px solid var(--linha);
+}
+
+.texto {
+  grid-area: texto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* A ficha do artigo: uma folha branca com a faixa verde do logo no topo. */
+.ficha {
+  grid-area: ficha;
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-top: 0.5rem solid var(--pino);
+  border-radius: 0 0 1rem 1rem;
+  background: var(--papel);
+  box-shadow: 0 0 0 1px var(--linha);
+}
+
+.fonte {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--marinho-2);
+}
+
+.artigo {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.375rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.dados {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--linha);
+}
+
+.dados div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.dados dt {
+  font-size: 0.9375rem;
+  color: var(--marinho-2);
+}
+
+.dados dd {
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.resumo {
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--marinho-2);
+}
+
+/* O botão do artigo: verde da marca com texto azul-marinho. */
+.ler {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: var(--pino);
+  color: var(--marinho);
+  font-weight: 700;
+  transition: background-color 0.15s ease;
+}
+
+.ler:hover {
+  background: var(--pino-claro);
+}
+
+.porBaixo {
+  grid-area: baixo;
+  display: grid;
+  gap: 1rem;
+}
+
+.stack {
+  max-width: 30rem;
+}
+
+.tabelas {
+  display: grid;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linha);
+}
+
+.tabelas li {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--linha);
+  font-size: 0.9375rem;
+}
+
+.tabelas code {
+  font-family: inherit;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tabelas span {
+  color: var(--marinho-2);
+}
+
+@media (max-width: 60rem) {
+  .secao {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'texto' 'ficha' 'baixo';
+  }
+}
+
+@media (max-width: 30rem) {
+  .dados div,
+  .tabelas li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}

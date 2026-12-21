@@ -1,0 +1,78 @@
+/* Peças comuns das seções: margens, escala de títulos e texto de apoio. */
+
+.section {
+  padding: var(--pad-y) var(--edge);
+}
+
+/* Títulos muito pesados e apertados: o eixo de peso da Lexend no máximo útil. */
+.h2 {
+  font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5.75rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.h3 {
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Apoio bem leve, no outro extremo do eixo de peso. */
+.lead {
+  max-width: 36rem;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--marinho-2);
+  text-wrap: pretty;
+}
+
+/* Números de coordenada e contadores: algarismos da mesma largura. */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Texto só para leitor de tela. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Cantos de visor de câmera, em volta do que acontece "dentro da AR". */
+.visor {
+  --canto: clamp(1.25rem, 3vw, 2rem);
+  --traco: 3px;
+  position: relative;
+  background:
+    linear-gradient(var(--turquesa), var(--turquesa)) top left / var(--canto) var(--traco),
+    linear-gradient(var(--turquesa), var(--turquesa)) top left / var(--traco) var(--canto),
+    linear-gradient(var(--turquesa), var(--turquesa)) top right / var(--canto) var(--traco),
+    linear-gradient(var(--turquesa), var(--turquesa)) top right / var(--traco) var(--canto),
+    linear-gradient(var(--turquesa), var(--turquesa)) bottom left / var(--canto) var(--traco),
+    linear-gradient(var(--turquesa), var(--turquesa)) bottom left / var(--traco) var(--canto),
+    linear-gradient(var(--turquesa), var(--turquesa)) bottom right / var(--canto) var(--traco),
+    linear-gradient(var(--turquesa), var(--turquesa)) bottom right / var(--traco) var(--canto);
+  background-repeat: no-repeat;
+}
+
+/* Link de texto sublinhado, igual em todas as seções. */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}

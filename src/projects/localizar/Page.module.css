@@ -1,0 +1,52 @@
+/*
+ * Página do LocalizAR. Base clara (a mesma névoa da vitrine da Home), o azul-marinho e o
+ * verde do logo, e o turquesa dos apps. O escuro dos apps (#0a0a0a / #1a1a1a / #2a2a2a)
+ * só aparece quando a página "entra na câmera" (o prêmio e o vídeo em AR).
+ * Fonte: Lexend, a mesma que o app usa para escrever o nome sobre cada pino.
+ */
+.page {
+  /* Marca */
+  --nevoa: #f4f6fb;
+  --papel: #ffffff;
+  --marinho: #080450;
+  --marinho-2: #3c3f6d;
+  --linha: #d6dae9;
+  --linha-forte: #b9bfd6;
+  --pino: #05d545;
+  --pino-claro: #3fe873;
+  --pino-escuro: #03a637;
+  --turquesa: #4ecdc4;
+
+  /* Dentro da câmera: as cores dos apps */
+  --camera: #0a0a0a;
+  --camera-2: #1a1a1a;
+  --camera-3: #2a2a2a;
+  --camera-texto: #ffffff;
+  --camera-texto-2: #a9a9a9;
+
+  --fonte: 'Lexend Variable', system-ui, sans-serif;
+
+  /* Grade */
+  --wrap: 84rem;
+  --edge: max(var(--gutter), (100% - var(--wrap)) / 2);
+  --pad-y: clamp(4.5rem, 2.5rem + 7vw, 9rem);
+
+  background: var(--nevoa);
+  color: var(--marinho);
+  font-family: var(--fonte);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  font-weight: 350;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.page ::selection {
+  background: var(--pino);
+  color: var(--marinho);
+}
+
+/* Os dois momentos "dentro da câmera" dividem o mesmo fundo escuro. */
+.camera {
+  background: var(--camera);
+  color: var(--camera-texto);
+}

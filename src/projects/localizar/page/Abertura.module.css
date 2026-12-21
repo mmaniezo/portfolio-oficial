@@ -1,0 +1,259 @@
+.hero {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(1.5rem, 4vw, 5rem);
+  padding: 1.5rem var(--edge) 0;
+  overflow: clip;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  color: var(--marinho);
+}
+
+.texto {
+  grid-column: 1;
+  align-self: center;
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  min-width: 0;
+  padding-block: 2.5rem;
+}
+
+.logo {
+  width: auto;
+  height: clamp(2.25rem, 1.6rem + 2vw, 3.25rem);
+  margin-bottom: 0.75rem;
+}
+
+.contexto {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--marinho-2);
+}
+
+.titulo {
+  max-width: 11em;
+  font-size: clamp(2.75rem, 1.2rem + 5.6vw, 7rem);
+  font-weight: 850;
+  /* 1.0 e não menos: com 0.92 a perna do "g" encostava no "R" da linha de baixo. */
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.apoio {
+  max-width: 30rem;
+  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.4375rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--marinho-2);
+  text-wrap: pretty;
+}
+
+/* O pino: a coluna da direita, centrado na altura que sobra. */
+.palco {
+  grid-column: 2;
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+
+.cena {
+  width: 100%;
+  height: auto;
+  max-height: min(74svh, 46rem);
+  /* O piso continua além da coluna, até a borda da tela (a abertura corta o excesso). */
+  overflow: visible;
+}
+
+.piso {
+  fill: none;
+  stroke: var(--marinho);
+  stroke-opacity: 0.26;
+  stroke-width: 1.25;
+}
+
+.aro {
+  fill: none;
+  stroke: var(--pino);
+  stroke-width: 7;
+}
+
+.aro ellipse + ellipse {
+  stroke-width: 3;
+  stroke-opacity: 0.55;
+}
+
+.sombra {
+  fill: var(--marinho);
+  fill-opacity: 0.16;
+}
+
+.etiqueta rect {
+  fill: rgb(0 0 0 / 0.7);
+}
+
+.etiqueta text {
+  fill: #fff;
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Os três problemas, numa régua só no pé da abertura. */
+.problemas {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linha-forte);
+}
+
+.problemas li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1.25rem 1.5rem 1.75rem 0;
+}
+
+.problemas li + li {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--linha);
+}
+
+.problemas strong {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.problemas span {
+  font-weight: 300;
+  color: var(--marinho-2);
+}
+
+/*
+ * O momento orquestrado: o pino cai do alto, o retículo "trava" no chão quando ele chega,
+ * e depois o pino flutua devagar. Sem pedido de menos movimento, só.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .queda {
+    animation: cair 0.95s cubic-bezier(0.25, 1.2, 0.5, 1) 0.15s both;
+  }
+
+  .flutua {
+    animation: flutuar 3.4s ease-in-out 1.3s infinite alternate;
+  }
+
+  .aro {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: travar 0.5s cubic-bezier(0.3, 1.4, 0.6, 1) 0.8s both;
+  }
+
+  .sombra {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation:
+      aparecer 0.4s ease-out 0.8s both,
+      encolher 3.4s ease-in-out 1.3s infinite alternate;
+  }
+
+  .etiqueta {
+    animation: aparecer 0.4s ease-out 1.1s both;
+  }
+}
+
+@keyframes cair {
+  from {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes flutuar {
+  to {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes travar {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes encolher {
+  to {
+    transform: scale(0.82);
+  }
+}
+
+/* Celular e tablet em pé: texto em cima, pino embaixo. */
+@media (max-width: 52rem) {
+  .hero {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .texto {
+    padding-block: 3rem 0;
+  }
+
+  .palco {
+    grid-column: 1;
+  }
+
+  .cena {
+    max-height: 26rem;
+  }
+
+  .problemas {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  .problemas li,
+  .problemas li + li {
+    padding: 1rem 0;
+    border-left: 0;
+  }
+
+  .problemas li + li {
+    border-top: 1px solid var(--linha);
+  }
+}
+
+/* Tela baixa (zoom alto): a abertura não ocupa a tela inteira e o pino encolhe. */
+@media (max-height: 30rem) {
+  .hero {
+    min-height: 0;
+  }
+
+  .cena {
+    max-height: 22rem;
+  }
+}

@@ -1,3 +1,4 @@
+import { localizar } from './localizar'
 import { spectrumAi } from './spectrum-ai'
 import { arandu } from './arandu'
 import { garupaSp } from './garupa-sp'
@@ -8,6 +9,7 @@ import type { Project, ProjectMeta } from './types'
  * Cada projeto mora na própria pasta (veja src/projects/_template).
  */
 export const projects: Project[] = [
+  localizar,
   spectrumAi,
   arandu,
   garupaSp,

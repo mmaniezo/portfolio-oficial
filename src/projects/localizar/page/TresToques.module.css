@@ -1,0 +1,193 @@
+.secao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.texto {
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+}
+
+.lead {
+  max-width: 30rem;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--camera-texto-2);
+}
+
+.regras {
+  display: grid;
+  gap: 0;
+  max-width: 30rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--camera-3);
+}
+
+.regras li {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--camera-3);
+  line-height: 1.45;
+}
+
+/* O visor: cantos turquesa, o pino no meio, o contador embaixo. */
+.visor {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.5rem;
+  min-height: min(36rem, 80svh);
+  padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
+}
+
+.botao {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 1rem 2rem 0.5rem;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  perspective: 40rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.botao[aria-disabled='true'] {
+  cursor: default;
+}
+
+.botao:focus-visible {
+  outline-color: var(--turquesa);
+}
+
+.pinoGiro {
+  display: block;
+  transform-style: preserve-3d;
+}
+
+.pino {
+  width: clamp(6.5rem, 14vw, 9.5rem);
+  height: auto;
+}
+
+/* O retículo no chão, embaixo do pino. */
+.chao {
+  width: clamp(7rem, 15vw, 10rem);
+  aspect-ratio: 3.2;
+  margin-top: 1.25rem;
+  border: 3px solid var(--pino);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.14), transparent);
+}
+
+.contagem {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.pontinhos {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Cheio ou vazio muda a forma (anel ou disco), não só a cor. */
+.pontinhos span {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--turquesa);
+  border-radius: 50%;
+}
+
+.pontinhos span[data-cheio='true'] {
+  background: var(--turquesa);
+}
+
+.instrucao {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--camera-texto-2);
+}
+
+/* O prêmio: o cartão do app (fundo #1e1e1e, borda e selo na cor da raridade). */
+.premio {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: min(100%, 22rem);
+  padding: 1.5rem 1.25rem;
+  border: 3px solid var(--cor);
+  border-radius: 1.25rem;
+  background: #1e1e1e;
+  text-align: center;
+}
+
+.selo {
+  padding: 0.2rem 0.85rem;
+  border-radius: 999px;
+  background: var(--cor);
+  color: #000;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.frase {
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.premioNota {
+  font-size: 0.875rem;
+  color: var(--camera-texto-2);
+}
+
+.deNovo {
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--turquesa);
+  color: #000;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.deNovo:focus-visible {
+  outline-color: var(--turquesa);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .premio {
+    animation: abrir 0.35s cubic-bezier(0.3, 1.2, 0.6, 1) both;
+  }
+}
+
+@keyframes abrir {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@media (max-width: 52rem) {
+  .secao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visor {
+    min-height: 0;
+  }
+}
