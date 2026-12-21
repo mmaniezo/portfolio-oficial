@@ -1,0 +1,365 @@
+.index {
+  padding: var(--space-xl) var(--gutter);
+}
+
+/* Em telas muito largas, o índice não estica: os cartões ficam num tamanho bom de ver. */
+.index > * {
+  max-width: 100rem;
+  margin-inline: auto;
+}
+
+/* As abas são as próprias palavras grandes: a ativa em tinta, a outra apagada. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 clamp(1rem, 3vw, 2.5rem);
+  margin-bottom: var(--space-lg);
+}
+
+.tab {
+  padding: 0;
+  border: 0;
+  background: none;
+  /* A aba apagada ainda passa de 3:1 contra o papel (texto grande). */
+  color: color-mix(in srgb, var(--graphite) 62%, var(--paper));
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tab:hover {
+  color: var(--graphite);
+}
+
+.tab:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 0.15em;
+}
+
+.tab[aria-selected='true'] {
+  color: var(--ink);
+  cursor: default;
+}
+
+.groups {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.groupHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--rule);
+}
+
+.groupYear {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  font-stretch: 62%;
+  line-height: 1;
+  color: var(--graphite);
+}
+
+.groupNote {
+  font-size: 0.9375rem;
+  color: var(--graphite);
+  text-align: right;
+}
+
+.cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+}
+
+/* Cartão: um pôster na cor do projeto, com o nome na fonte dele embaixo. */
+.card {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--ink);
+}
+
+.poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 10 / 11;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--p-bg);
+  color: var(--p-fg);
+  container-type: size;
+}
+
+.name {
+  font-family: var(--p-font);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.info {
+  font-size: 0.9375rem;
+  color: var(--graphite);
+}
+
+.cornerMark {
+  position: absolute;
+  top: 7cqh;
+  left: 7cqw;
+  z-index: 2;
+  height: 11cqh;
+  max-width: 44cqw;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.highlight {
+  position: absolute;
+  top: 7cqh;
+  right: 7cqw;
+  z-index: 2;
+  padding: 0.35em 0.7em;
+  border: 2px solid var(--p-accent);
+  background: color-mix(in srgb, var(--p-bg) 70%, transparent);
+  color: var(--p-fg);
+  font-family: var(--p-font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Prévias. Ao passar o mouse, a tela sobe um pouco: mostra mais do projeto. */
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* A cor do projeto por cima da foto, mais forte no topo, onde fica a marca. */
+.poster:has(.cover)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--p-bg) 85%, transparent),
+    color-mix(in srgb, var(--p-bg) 25%, transparent) 60%
+  );
+}
+
+.peekPhone,
+.peekBrowser {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1rem 2.5rem -0.5rem rgb(0 0 0 / 0.45);
+  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.peekPhone img,
+.peekBrowser img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.peekPhone {
+  left: 50%;
+  bottom: 0;
+  width: 44cqw;
+  aspect-ratio: 780 / 1688;
+  border: 1.6cqw solid #0a0a0a;
+  border-radius: 6.5cqw;
+  translate: -50% 40%;
+}
+
+.peekBrowser {
+  left: 12cqw;
+  bottom: 0;
+  width: 100cqw;
+  aspect-ratio: 1.5;
+  border-top: 4.5cqh solid #ececef;
+  border-radius: 1.6cqw 0 0 0;
+  translate: 0 34%;
+}
+
+.peekOverlay {
+  position: absolute;
+  z-index: 2;
+  left: 3cqw;
+  bottom: 4cqh;
+  width: 46cqw;
+  filter: drop-shadow(0 0.75rem 0.75rem rgb(0 0 0 / 0.35));
+  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.peekMark {
+  position: absolute;
+  inset: 18cqh 16cqw;
+  display: grid;
+  place-items: center;
+  transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.peekMark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.peekWordmark {
+  font-size: 15cqw;
+  line-height: 1;
+}
+
+a.card:hover .peekPhone,
+a.card:focus-visible .peekPhone {
+  translate: -50% 28%;
+}
+
+a.card:hover .peekBrowser,
+a.card:focus-visible .peekBrowser {
+  translate: 0 24%;
+}
+
+a.card:hover .peekOverlay,
+a.card:focus-visible .peekOverlay {
+  translate: 0 -4%;
+}
+
+a.card:hover .cover,
+a.card:focus-visible .cover {
+  transform: scale(1.05);
+}
+
+a.card:hover .peekMark,
+a.card:focus-visible .peekMark {
+  scale: 1.06;
+}
+
+a.card:focus-visible {
+  outline: none;
+}
+
+a.card:focus-visible .poster {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* Tela estreita: os cartões de cada ano viram uma fileira que desliza para o lado. */
+@media (max-width: 52rem) {
+  .cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(76%, 19rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cards > li {
+    scroll-snap-align: start;
+  }
+}
+
+/* Experiência: o cartão com a marca ocupa a mesma coluna de um cartão de projeto e o texto fica ao lado. */
+.job {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+.jobText {
+  grid-column: span 2;
+  display: grid;
+  gap: var(--space-md);
+  max-width: 44rem;
+}
+
+.jobSummary {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.duties {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.duty {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--rule);
+}
+
+.duty dt {
+  font-weight: 700;
+}
+
+.duty dd {
+  max-width: 65ch;
+  margin: 0;
+  text-wrap: pretty;
+  color: var(--graphite);
+  line-height: 1.55;
+}
+
+/* Tablet: o cartão ainda cabe ao lado do texto, numa coluna mais estreita. */
+@media (max-width: 52rem) {
+  .job {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .jobText {
+    grid-column: auto;
+  }
+}
+
+/* Celular: o cartão vai para cima do texto. */
+@media (max-width: 40rem) {
+  .job {
+    grid-template-columns: none;
+  }
+
+  .job > .card {
+    max-width: 19rem;
+  }
+}
