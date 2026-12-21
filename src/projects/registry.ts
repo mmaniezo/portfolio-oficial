@@ -1,10 +1,13 @@
+import { spectrumAi } from './spectrum-ai'
 import type { Project, ProjectMeta } from './types'
 
 /**
  * Lista de projetos do portfólio, na ordem em que aparecem na Home.
  * Cada projeto mora na própria pasta (veja src/projects/_template).
  */
-export const projects: Project[] = []
+export const projects: Project[] = [
+  spectrumAi,
+]
 
 export function findProject(slug: string | undefined): Project | undefined {
   return projects.find((project) => project.meta.slug === slug)

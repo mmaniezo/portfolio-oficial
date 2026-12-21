@@ -1,0 +1,290 @@
+.compare {
+  padding-top: 0;
+}
+
+.title,
+.intro,
+.visuals,
+.rules,
+.diagram {
+  grid-column: 1 / -1;
+}
+
+.intro {
+  margin-top: 1.5rem;
+}
+
+/* A sessão real no celular e o topo da tela Comparar ao lado, um pouco mais abaixo. */
+.visuals {
+  --compare-phone: min(16rem, 72vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.card {
+  width: min(22rem, 100%);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ink-100);
+  border-radius: 1.5rem;
+  background: var(--card);
+  box-shadow: 0 0.9rem 2.2rem rgb(14 19 36 / 0.14);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 780 / 1060;
+}
+
+.rules {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--ink-200);
+}
+
+.rules li {
+  padding-block: 1.25rem 1.4rem;
+  border-top: 1px solid var(--ink-200);
+}
+
+.ruleTitle {
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.rules p {
+  margin-top: 0.4rem;
+  color: var(--ink-700);
+  text-wrap: pretty;
+}
+
+.rules cite {
+  margin-top: 0.5rem;
+  color: var(--ink-600);
+}
+
+/* Interseção: dois retângulos que se sobrepõem só na zona do meio. */
+.diagram {
+  margin-top: clamp(4rem, 9vw, 6.5rem);
+}
+
+.venn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  padding-block: 0.9rem;
+}
+
+.brace {
+  position: relative;
+  grid-column: 1;
+  border: 2px solid;
+  border-radius: 1rem;
+  pointer-events: none;
+}
+
+.brace span {
+  position: absolute;
+  padding: 0 0.55rem;
+  background: var(--canvas);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.braceA {
+  grid-row: 1 / 3;
+  border-color: #0a28a8;
+}
+
+.braceA span {
+  top: -0.8em;
+  left: 1rem;
+}
+
+.braceB {
+  grid-row: 2 / 4;
+  margin-inline: 0.6rem;
+  border-color: #0f8a7a;
+}
+
+.braceB span {
+  right: 1rem;
+  bottom: -0.8em;
+}
+
+.zone {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  padding: 1.6rem clamp(1.25rem, 3vw, 2rem);
+}
+
+.onlyA {
+  grid-row: 1;
+}
+
+.both {
+  grid-row: 2;
+}
+
+.onlyB {
+  grid-row: 3;
+}
+
+/* O miolo da interseção ganha um fundo, recuado para não cobrir as bordas. */
+.both::before {
+  content: '';
+  position: absolute;
+  inset: 0.55rem 1.15rem;
+  z-index: -1;
+  border-radius: 0.6rem;
+  background: var(--brand-50);
+}
+
+.zoneName {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-stretch: 87.5%;
+  color: var(--ink-600);
+}
+
+.both .zoneName {
+  color: #0a28a8;
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--hue) 32%, white);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hue) 9%, white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.chip::before {
+  content: '';
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--hue);
+}
+
+.diagram figcaption {
+  margin-top: 1.5rem;
+  max-width: 40rem;
+  font-size: 0.9375rem;
+  color: var(--ink-600);
+}
+
+@media (min-width: 40rem) {
+  .visuals {
+    --compare-phone: min(15rem, 38vw);
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .card {
+    width: auto;
+    flex: 0 1 20rem;
+    margin-top: clamp(3rem, 8vw, 6rem);
+  }
+}
+
+/* Largo: as zonas lado a lado e os retângulos se cruzando na horizontal. */
+@media (min-width: 52rem) {
+  .venn {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    padding-block: 0.9rem;
+  }
+
+  .brace,
+  .zone {
+    grid-row: 1;
+  }
+
+  .braceA {
+    grid-column: 1 / 3;
+  }
+
+  .braceB {
+    grid-column: 2 / 4;
+    margin-inline: 0;
+    margin-block: 0.6rem;
+  }
+
+  .onlyA {
+    grid-column: 1;
+  }
+
+  .both {
+    grid-column: 2;
+  }
+
+  .onlyB {
+    grid-column: 3;
+  }
+
+  .zone {
+    padding-block: 2rem;
+  }
+
+  .both::before {
+    inset: 1.15rem 0.55rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .title {
+    grid-column: 1 / span 6;
+  }
+
+  .intro {
+    grid-column: 8 / -1;
+    margin-top: 0.4rem;
+  }
+
+  .visuals {
+    --compare-phone: min(16rem, 19vw);
+    grid-column: 1 / span 7;
+    justify-content: flex-start;
+  }
+
+  .rules {
+    grid-column: 8 / -1;
+    align-self: start;
+  }
+}
+
+/* Tela baixa (zoom alto): celular menor, para caber quase inteiro na tela. */
+@media (max-height: 30rem) {
+  .visuals {
+    --compare-phone: min(15rem, 38vw, max(11rem, calc((100svh - 3rem) * 0.462)));
+  }
+}

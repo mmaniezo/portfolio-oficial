@@ -1,0 +1,112 @@
+/* Peças repetidas entre as seções: grade, títulos, citação com fonte e a costura. */
+
+/* Grade de 12 colunas. Abaixo de 60rem tudo vira uma coluna só (cada filho ocupa a linha). */
+.wrap {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.lab {
+  position: relative;
+  isolation: isolate;
+  background: var(--lab-900);
+  color: var(--on-dark);
+}
+
+.sheet {
+  position: relative;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+.h2 {
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.75rem);
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.h3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  max-width: 38rem;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.sheet .lede {
+  color: var(--ink-700);
+}
+
+.lab .lede {
+  color: var(--on-dark-muted);
+}
+
+/* Literais do prompt e da API (tags, nomes de arquivo). */
+.code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  font-stretch: 87.5%;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/*
+ * De onde veio a citação: o arquivo do repositório, em mono, como a lista
+ * "De onde veio" do app. Só aparece em citação literal.
+ */
+.source {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-stretch: 87.5%;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Cor por fundo, sem opacidade, para manter o contraste AA. */
+.sheet .source {
+  color: var(--ink-600);
+}
+
+.lab .source {
+  color: var(--on-dark-muted);
+}
+
+/* A costura de 2px em degradê: a assinatura do app entre o laboratório e a ficha. */
+.seam {
+  display: block;
+  height: 2px;
+  background: var(--ray);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

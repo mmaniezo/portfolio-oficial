@@ -1,0 +1,22 @@
+/* Malha fixa em rem (não estica com a seção) e arcos presos ao canto superior direito. */
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: clamp(4.5rem, 7vw, 7.5rem) clamp(4.5rem, 7vw, 7.5rem);
+  background-position: right -1px top -1px;
+}
+
+.arcs {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(26rem, 62vw, 64rem);
+  height: auto;
+  opacity: 0.16;
+}

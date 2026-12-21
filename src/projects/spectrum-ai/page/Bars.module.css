@@ -1,0 +1,32 @@
+/* Três barras de altura crescente, como no app; o tamanho vem do font-size de quem usa. */
+.bars {
+  --off: #d2daec;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.18em;
+  height: 1em;
+  flex: none;
+}
+
+.bars i {
+  width: 0.26em;
+  border-radius: 0.13em;
+  background: var(--off);
+  transition: background-color 0.3s ease;
+}
+
+.bars i:nth-child(1) {
+  height: 45%;
+}
+
+.bars i:nth-child(2) {
+  height: 72%;
+}
+
+.bars i:nth-child(3) {
+  height: 100%;
+}
+
+.bars i[data-on] {
+  background: var(--lit);
+}

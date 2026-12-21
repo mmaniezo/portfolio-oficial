@@ -1,0 +1,358 @@
+.inside {
+  background: var(--lab-900);
+}
+
+.title,
+.intro,
+.diagram,
+.prompt,
+.facts,
+.craft {
+  grid-column: 1 / -1;
+}
+
+.intro {
+  margin-top: 1.5rem;
+}
+
+/* Diagrama: no celular, uma coluna de cima para baixo; no desktop, da esquerda para a direita. */
+.diagram {
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+.node {
+  width: min(100%, 22rem);
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.24);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.04);
+}
+
+.api {
+  border-color: var(--sky);
+  background: rgb(131 192 255 / 0.08);
+}
+
+.nodeName {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.nodeTech {
+  margin-top: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-stretch: 87.5%;
+  color: var(--on-dark-muted);
+}
+
+/* O fio entre app e API: a costura, nos dois sentidos. */
+.wire {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 4.5rem;
+  margin-left: 1.5rem;
+  padding-left: 1.25rem;
+}
+
+.wire::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(180deg, #1a3ed1, #2e5bf0, #83c0ff, #2ce5d5);
+}
+
+.wireLabel {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-stretch: 87.5%;
+  color: var(--aqua);
+  white-space: nowrap;
+}
+
+/* Serviços externos pendurados num barramento que sai da API. */
+.services {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  width: min(calc(100% - 1.5rem), 24rem);
+  margin-left: 1.5rem;
+  padding: 1.25rem 0 0 1.25rem;
+  list-style: none;
+  border-left: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.services li {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--hairline-dark);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.03);
+}
+
+.services li::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(-1.25rem - 1px);
+  width: 1.25rem;
+  height: 1px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+/* O barramento termina no último serviço, não abaixo dele. */
+.services li:last-child::after {
+  content: '';
+  position: absolute;
+  top: calc(50% + 1px);
+  bottom: -1px;
+  left: calc(-1.25rem - 2px);
+  width: 3px;
+  background: var(--lab-900);
+}
+
+.serviceName {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.serviceDetail {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-stretch: 87.5%;
+  color: var(--on-dark-muted);
+}
+
+/* O prompt no banco, com a migration de verdade. */
+.prompt {
+  margin-top: clamp(4rem, 9vw, 6rem);
+}
+
+.promptTitle {
+  max-width: 24ch;
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.375rem);
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.promptText {
+  max-width: 36rem;
+  margin-top: 1rem;
+  color: var(--on-dark-muted);
+}
+
+.sql {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--hairline-dark);
+  border-radius: 1rem;
+  background: var(--lab-950);
+  color: var(--brand-100);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-stretch: 75%;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prompt cite,
+.prompt .source {
+  color: var(--on-dark-muted);
+}
+
+/* A linha de fatos, em mono: o número grande e comprimido, o rótulo pequeno embaixo. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1.75rem var(--col-gap);
+  margin-top: clamp(3.5rem, 8vw, 5rem);
+  padding: 1.75rem 0;
+  list-style: none;
+  border-block: 1px solid var(--hairline-dark);
+  font-family: var(--mono);
+}
+
+/* Linha do "pre" sempre reservada e conteúdo no topo: os números grandes ficam na mesma linha. */
+.facts li {
+  display: grid;
+  grid-template-rows: 1.4em auto auto;
+  align-content: start;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--sky);
+  font-size: 0.875rem;
+  font-stretch: 87.5%;
+  line-height: 1.4;
+}
+
+.pre,
+.label {
+  color: var(--on-dark-muted);
+}
+
+.pre,
+.num {
+  white-space: nowrap;
+}
+
+.num {
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  font-stretch: 75%;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.craft {
+  margin-top: clamp(4rem, 9vw, 6rem);
+}
+
+.craftList {
+  display: grid;
+  gap: 0;
+  margin-top: 1.25rem;
+}
+
+.craftList div {
+  padding-block: 1rem;
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.craftList dt {
+  font-weight: 650;
+}
+
+.craftList dd {
+  margin-top: 0.25rem;
+  color: var(--on-dark-muted);
+  font-size: 1rem;
+}
+
+/* Tablet (e zoom 150–200%): três colunas, para "2 a 3" não quebrar. */
+@media (min-width: 40rem) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .craftList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+}
+
+@media (min-width: 60rem) {
+  .title {
+    grid-column: 1 / span 6;
+  }
+
+  .intro {
+    grid-column: 8 / -1;
+    margin-top: 0.4rem;
+  }
+
+  .flow {
+    grid-template-columns: minmax(0, 3fr) minmax(10rem, 2.4fr) minmax(0, 3fr) minmax(0, 4fr);
+    align-items: center;
+    justify-items: stretch;
+  }
+
+  .node {
+    width: auto;
+  }
+
+  /* O fio fica no meio da altura; o rótulo se apoia em cima dele e, se quebrar, cresce para cima. */
+  .wire {
+    align-self: stretch;
+    min-height: 4.5rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wire::before {
+    inset: auto 0 calc(50% - 1px);
+    width: auto;
+    height: 2px;
+    background: var(--ray);
+  }
+
+  .wireLabel {
+    position: absolute;
+    inset: auto 0.5rem calc(50% + 0.6rem);
+    text-align: center;
+    white-space: normal;
+  }
+
+  .services {
+    width: auto;
+    margin-left: 0;
+    padding: 0 0 0 3rem;
+    border-left: 0;
+  }
+
+  /* Barramento vertical + o trecho que o liga à API. */
+  .services::before,
+  .services::after {
+    content: '';
+    position: absolute;
+    background: rgb(255 255 255 / 0.35);
+  }
+
+  .services::before {
+    top: 1.6rem;
+    bottom: 1.6rem;
+    left: 1.5rem;
+    width: 1px;
+  }
+
+  .services::after {
+    top: 50%;
+    left: 0;
+    width: 1.5rem;
+    height: 1px;
+  }
+
+  .services li::before {
+    left: -1.5rem;
+    width: 1.5rem;
+  }
+
+  .services li:last-child::after {
+    display: none;
+  }
+
+  .prompt {
+    grid-column: 1 / span 7;
+  }
+
+  /* Os fatos descem em coluna ao lado do prompt, começando na mesma altura que ele. */
+  .facts {
+    grid-column: 9 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: start;
+    gap: 1.5rem;
+    margin-top: clamp(4rem, 9vw, 6rem);
+    padding: 0;
+    border: 0;
+  }
+
+  .craft {
+    grid-column: 1 / -1;
+  }
+}

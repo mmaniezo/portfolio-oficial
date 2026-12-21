@@ -1,0 +1,254 @@
+.steps {
+  background: var(--lab-900);
+}
+
+.title,
+.intro,
+.track {
+  grid-column: 1 / -1;
+}
+
+.intro {
+  margin-top: 1.5rem;
+}
+
+.track {
+  margin-top: clamp(3.5rem, 8vw, 5rem);
+}
+
+.list {
+  display: grid;
+  gap: clamp(4rem, 10vw, 6rem);
+  padding: 0;
+  list-style: none;
+}
+
+/* Celular e tela baixa: cada passo com o próprio celular, embaixo do texto. */
+.step {
+  --step-phone: min(16rem, 72vw);
+  display: grid;
+  gap: 2rem;
+  scroll-margin-block: 2rem;
+}
+
+.copy {
+  max-width: 34rem;
+}
+
+.number {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--sky);
+}
+
+.name {
+  margin-top: 0.4rem;
+  font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.5rem);
+  font-weight: 720;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.text {
+  margin-top: 0.85rem;
+  color: var(--on-dark-muted);
+  text-wrap: pretty;
+}
+
+.inlinePhone {
+  justify-self: center;
+}
+
+.aside {
+  display: none;
+}
+
+/* Tablet (ou zoom médio): texto e celular lado a lado em cada passo. */
+@media (min-width: 40rem) {
+  .step {
+    --step-phone: min(15rem, 36vw);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--col-gap);
+  }
+}
+
+/* Tela larga e alta: um celular preso ao lado, trocando de tela. */
+@media (min-width: 60rem) and (min-height: 30.01rem) {
+  .title {
+    grid-column: 1 / span 6;
+  }
+
+  .intro {
+    grid-column: 8 / -1;
+    margin-top: 0.4rem;
+  }
+
+  .track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+    margin-top: 0;
+  }
+
+  .list {
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 86svh;
+  }
+
+  /* O passo atual ganha a costura vertical à esquerda; os outros, um fio. */
+  .copy {
+    position: relative;
+    padding-left: clamp(1.25rem, 2vw, 2rem);
+  }
+
+  .copy::before {
+    content: '';
+    position: absolute;
+    inset: 0.2rem auto 0.2rem 0;
+    width: 2px;
+    background: var(--hairline-dark);
+    transition: background 0.4s ease;
+  }
+
+  .step[data-current] .copy::before {
+    background: linear-gradient(180deg, #2ce5d5, #83c0ff, #2e5bf0, #1a3ed1);
+  }
+
+  /* Some da vista, mas a descrição de cada tela continua para o leitor de tela. */
+  .step .inlinePhone {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    box-shadow: none;
+  }
+
+  .aside {
+    --aside-phone: min(18rem, calc((100svh - 11rem) * 0.462));
+    position: sticky;
+    top: 0;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    height: 100svh;
+  }
+}
+
+/* O stepper do app: círculos ligados por linha. Feito = ✓ azul; atual = anel aqua. */
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(26rem, 100%);
+  padding: 0;
+  list-style: none;
+}
+
+.stepper li {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.stepper li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(0.9375rem - 1px);
+  left: calc(50% + 1.4rem);
+  right: calc(-50% + 1.4rem);
+  height: 2px;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.stepper li[data-done]::after {
+  background: linear-gradient(90deg, #1a3ed1, #5c85ff, #83c0ff, #2ce5d5);
+}
+
+.stepper a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.25rem 0.15rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.62);
+}
+
+.stepper a:hover .label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.stepper li[data-done] a {
+  color: var(--on-dark-muted);
+}
+
+.stepper li[data-done] .dot {
+  background: var(--azure);
+  color: #fff;
+}
+
+.stepper li[data-current] a {
+  color: #fff;
+  font-weight: 700;
+}
+
+.stepper li[data-current] .dot {
+  background: var(--aqua);
+  color: var(--lab-900);
+  box-shadow: 0 0 0 4px rgb(44 229 213 / 0.22);
+}
+
+/* As quatro telas empilhadas na mesma célula; só a do passo atual aparece. */
+.stack {
+  display: grid;
+}
+
+.layer {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.layer[data-on] {
+  opacity: 1;
+}
+
+/* Tela baixa (zoom alto): o celular de cada passo não passa muito da altura da tela. */
+@media (max-height: 30rem) {
+  .step {
+    --step-phone: min(15rem, 36vw, max(11rem, calc((100svh - 3rem) * 0.462)));
+  }
+}

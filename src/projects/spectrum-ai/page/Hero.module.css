@@ -1,0 +1,167 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--lab-950) 0%, var(--lab-900) 55%, var(--spectrum) 100%);
+  color: var(--on-dark);
+}
+
+.inner {
+  grid-template-areas:
+    'bar'
+    'copy'
+    'device';
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(2.5rem, 6vw, 4rem);
+  padding-block: 1.25rem clamp(3.5rem, 8vw, 6rem);
+}
+
+/* Topo: voltar à esquerda, contexto do projeto à direita. */
+.bar {
+  grid-area: bar;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.9375rem;
+  color: var(--on-dark-muted);
+}
+
+.partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* A oval da Ford é azul-escura: um anel claro a separa do fundo marinho. */
+.partner img {
+  height: 1.6rem;
+  width: auto;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5);
+}
+
+.copy {
+  grid-area: copy;
+  align-self: center;
+}
+
+.title {
+  font-size: clamp(2.5rem, 1.1rem + 4.6vw, 5.75rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: clamp(2rem, 1.6rem + 1.2vw, 3rem);
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.many,
+.one {
+  display: block;
+}
+
+/* Muitas fontes: traço fino, aberto. */
+.many {
+  font-weight: 200;
+  letter-spacing: -0.025em;
+  color: rgb(255 255 255 / 0.9);
+}
+
+/* O dado único: traço cheio, fechado. */
+.one {
+  margin-top: 0.08em;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.support {
+  max-width: 32rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--on-dark-muted);
+  text-wrap: pretty;
+}
+
+.device {
+  --hero-phone: min(18rem, 74vw);
+  grid-area: device;
+  justify-self: center;
+  max-width: 100%;
+}
+
+/* Desenha da esquerda para a direita ao abrir, como o feixe de "scan" da abertura do app. */
+.seam {
+  position: absolute;
+  inset: auto 0 0;
+  transform-origin: left;
+  animation: draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seam {
+    animation: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    min-height: min(100svh, 64rem);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .inner {
+    flex: 1;
+    grid-template-areas:
+      'bar bar'
+      'copy device';
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--col-gap);
+  }
+
+  .device {
+    /* O celular inteiro cabe na altura da tela, sem corte. */
+    --hero-phone: min(19rem, calc((100svh - 9rem) * 0.462));
+    align-self: center;
+    justify-self: end;
+    margin-right: clamp(0rem, 3vw, 4rem);
+  }
+}
+
+/* Tela baixa e estreita (zoom alto): celular menor, para caber quase inteiro na tela. */
+@media (max-height: 30rem) {
+  .device {
+    --hero-phone: min(18rem, 74vw, max(11rem, calc((100svh - 3rem) * 0.462)));
+  }
+}
+
+/* Tela baixa (zoom alto): o celular não manda na altura. */
+@media (min-width: 60rem) and (max-height: 30rem) {
+  .hero {
+    min-height: 0;
+  }
+
+  .device {
+    --hero-phone: min(13rem, 24vw);
+  }
+}

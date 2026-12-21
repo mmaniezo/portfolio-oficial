@@ -1,0 +1,51 @@
+/*
+ * Identidade do app (src/styles/theme.ts do Spectrum): o "laboratório" azul dos
+ * cabeçalhos e a "ficha" clara do corpo. Todas as seções leem estas variáveis.
+ */
+.page {
+  --lab-950: #000a2e;
+  --lab-900: #00114f;
+  --spectrum: #001881;
+  --brand-600: #1a3ed1;
+  --azure: #2e5bf0;
+  --sky: #83c0ff;
+  --brand-100: #dce8ff;
+  --brand-50: #f0f5ff;
+  --aqua: #2ce5d5;
+
+  --canvas: #fafbfe;
+  --card: #ffffff;
+  --ink: #0e1324;
+  --ink-700: #343c57;
+  --ink-600: #4a5372;
+  --ink-300: #aeb8d2;
+  --ink-200: #d2daec;
+  --ink-100: #e7ecf7;
+
+  --on-dark: #ffffff;
+  --on-dark-muted: rgb(255 255 255 / 0.74);
+  --hairline-dark: rgb(255 255 255 / 0.12);
+
+  --danger: #d92d20;
+
+  /* A costura: o degradê de 5 paradas do app. */
+  --ray: linear-gradient(90deg, #001881, #1a3ed1, #2e5bf0, #83c0ff, #2ce5d5);
+
+  --sans: 'Sora Variable', system-ui, sans-serif;
+  --mono: 'Martian Mono Variable', ui-monospace, monospace;
+
+  --section-pad: clamp(4.5rem, 3rem + 7vw, 10rem);
+  --col-gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.page ::selection {
+  background: var(--sky);
+  color: var(--lab-950);
+}

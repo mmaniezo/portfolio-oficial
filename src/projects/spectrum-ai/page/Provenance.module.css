@@ -1,0 +1,324 @@
+.title,
+.intro,
+.lab,
+.example,
+.quote {
+  grid-column: 1 / -1;
+}
+
+.intro {
+  margin-top: 1.5rem;
+}
+
+.lab {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* Abas: pílulas como os selos do app. Escolhida = fundo da procedência, borda cheia e texto forte. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.875rem;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid var(--ink-200);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-700);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.tab:hover {
+  border-color: var(--ink-300);
+}
+
+.tab[aria-selected='true'] {
+  border: 2px solid var(--fg);
+  padding-inline: calc(1.15rem - 1px);
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.tab:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 3px;
+}
+
+.tabBars {
+  font-size: 1.05rem;
+}
+
+/* Celular: as três abas numa linha só, barras em cima do nome, como um seletor segmentado. */
+@media (max-width: 29.99rem) {
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.6rem 0.25rem;
+    border-radius: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .tab[aria-selected='true'] {
+    padding-inline: calc(0.25rem - 1px);
+  }
+}
+
+/* O painel acende na cor da procedência escolhida. */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  margin-top: 1rem;
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
+  border-radius: 1.5rem;
+  background: var(--bg);
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.light {
+  --h: clamp(7.5rem, 5rem + 10vw, 17rem);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--h) * 0.09);
+  height: var(--h);
+}
+
+.light i {
+  width: calc(var(--h) * 0.24);
+  border-radius: calc(var(--h) * 0.06);
+  background: rgb(14 19 36 / 0.09);
+  transition: background-color 0.35s ease;
+}
+
+.light i:nth-child(1) {
+  height: 45%;
+}
+
+.light i:nth-child(2) {
+  height: 72%;
+  transition-delay: 70ms;
+}
+
+.light i:nth-child(3) {
+  height: 100%;
+  transition-delay: 140ms;
+}
+
+.light i[data-on] {
+  background: var(--dot);
+}
+
+.reading {
+  min-width: 0;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.facts dt {
+  font-size: 0.875rem;
+  color: var(--ink-600);
+}
+
+.facts dd {
+  margin-top: 0.2rem;
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.facts dd code {
+  font-size: 1em;
+}
+
+.weight {
+  font-stretch: 100%;
+}
+
+.facts .swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--sans);
+}
+
+.swatch span {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+.swatch code {
+  font-weight: 500;
+  color: var(--ink-600);
+}
+
+.practice {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.375rem);
+  font-weight: 740;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+  text-wrap: balance;
+}
+
+.app {
+  margin-top: 1.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--fg);
+  max-width: 36rem;
+  color: var(--ink-700);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.app strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+/* A fórmula da confiança: o peso da aba escolhida fica marcado. */
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--ink-600);
+}
+
+.formulaLead {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.weights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-stretch: 87.5%;
+}
+
+.weights span {
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.3rem;
+  border: 1px solid transparent;
+}
+
+.weights span[data-on] {
+  border-color: var(--ink-300);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* O cartão real da folha de detalhe: recorta o véu cinza de cima e mantém a costura. */
+.example {
+  container-type: inline-size;
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  max-width: 30rem;
+}
+
+.card {
+  aspect-ratio: 780 / 382;
+  overflow: hidden;
+  border-radius: 8.6cqi 8.6cqi 1.25rem 1.25rem;
+  background: var(--card);
+  box-shadow: 0 0.9rem 2.2rem rgb(14 19 36 / 0.14);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.example figcaption {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-600);
+}
+
+.quote {
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.quote p {
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 1.2rem + 2.3vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.quote cite {
+  color: var(--ink-600);
+}
+
+@media (min-width: 40rem) {
+  .panel {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+@media (min-width: 60rem) {
+  .title {
+    grid-column: 1 / span 6;
+  }
+
+  .intro {
+    grid-column: 8 / -1;
+    margin-top: 0.4rem;
+  }
+
+  .lab {
+    grid-column: 1 / span 8;
+  }
+
+  .example {
+    grid-column: 9 / -1;
+    align-self: center;
+    margin-top: 3rem;
+  }
+
+  .quote {
+    grid-column: 1 / span 9;
+  }
+}

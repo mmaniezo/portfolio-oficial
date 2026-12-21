@@ -1,0 +1,165 @@
+.closing {
+  overflow: hidden;
+  background: var(--lab-950);
+}
+
+.inner {
+  row-gap: clamp(3.5rem, 8vw, 5rem);
+  padding-block: clamp(4.5rem, 3rem + 6vw, 8rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.credits,
+.sources,
+.pager {
+  grid-column: 1 / -1;
+}
+
+.context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+  color: var(--on-dark-muted);
+}
+
+.context img {
+  height: 1.6rem;
+  width: auto;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5);
+}
+
+.team {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+}
+
+.sourcesTitle {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  font-stretch: 87.5%;
+  font-weight: 500;
+  color: var(--on-dark-muted);
+}
+
+.repos {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada repositório como uma linha da lista "Fontes consultadas" do app. */
+.repo {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--hairline-dark);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.04);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.repo:hover,
+.repo:focus-visible {
+  border-color: var(--sky);
+  background: rgb(131 192 255 / 0.08);
+}
+
+.repo:focus-visible {
+  outline-color: var(--sky);
+}
+
+.repoName {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.repo:hover .repoName {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.repoOwner {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-stretch: 87.5%;
+  color: var(--sky);
+  overflow-wrap: anywhere;
+}
+
+.repoInfo {
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--on-dark-muted);
+}
+
+.stack {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-stretch: 87.5%;
+}
+
+/* Anterior / próximo. */
+.pager {
+  gap: 1rem var(--col-gap);
+  padding-top: 2rem;
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.prev,
+.next {
+  display: grid;
+  gap: 0.2rem;
+  padding-block: 0.25rem;
+  border-radius: 0.4rem;
+}
+
+.next {
+  grid-column: 2;
+  justify-items: end;
+  text-align: right;
+}
+
+.pagerHint {
+  font-size: 0.875rem;
+  color: var(--on-dark-muted);
+}
+
+.pagerName {
+  font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.prev:hover .pagerName,
+.next:hover .pagerName {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+@media (min-width: 60rem) {
+  .credits {
+    grid-column: 1 / span 6;
+  }
+
+  .sources {
+    grid-column: 8 / -1;
+    align-self: end;
+  }
+}

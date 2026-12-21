@@ -1,0 +1,158 @@
+.ladder {
+  --dent: clamp(0.75rem, 3.6vw, 3.75rem);
+  grid-column: 1 / -1;
+  margin-top: clamp(5rem, 11vw, 8.5rem);
+}
+
+.intro {
+  margin-top: 0.6rem;
+  max-width: 38rem;
+  color: var(--ink-700);
+}
+
+.steps {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada degrau: nível e tag em cima, fontes embaixo (no celular); uma linha só no desktop. */
+.step {
+  display: grid;
+  grid-template-areas:
+    'level tag'
+    'sources sources';
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1rem;
+  align-items: center;
+  padding: 0.95rem clamp(1rem, 2vw, 1.5rem);
+  border-radius: 0.875rem;
+}
+
+.level {
+  grid-area: level;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-stretch: 87.5%;
+}
+
+.sources {
+  grid-area: sources;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.tag {
+  grid-area: tag;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: end;
+  font-size: 0.875rem;
+}
+
+.tag code {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.tag .bars {
+  --off: color-mix(in srgb, currentColor 30%, transparent);
+  font-size: 0.95rem;
+}
+
+/* A luz perde intensidade degrau a degrau: a rampa azul do app. */
+.step[data-step='1'] {
+  background: var(--spectrum);
+  color: #fff;
+}
+
+.step[data-step='2'] {
+  margin-left: var(--dent);
+  background: var(--azure);
+  color: #fff;
+}
+
+.step[data-step='3'] {
+  margin-left: calc(var(--dent) * 2);
+  background: var(--sky);
+  color: var(--lab-900);
+}
+
+.step[data-step='4'] {
+  margin-left: calc(var(--dent) * 3);
+  background: var(--brand-100);
+  color: var(--lab-900);
+}
+
+/* Fora da escada: sem luz nenhuma. */
+.outside {
+  margin-top: 0.4rem;
+  margin-left: calc(var(--dent) * 4);
+  border: 1.5px dashed var(--ink-300);
+  color: var(--ink-600);
+}
+
+.outside .tag {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* No celular o veredito desce para baixo das fontes: ao lado, espremeria o nível. */
+@media (max-width: 59.99rem) {
+  .outside {
+    grid-template-areas:
+      'level'
+      'sources'
+      'tag';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .outside .tag {
+    justify-self: start;
+  }
+}
+
+/* As regras do prompt como carimbos. */
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: 0;
+  list-style: none;
+}
+
+.stamps li {
+  padding: 0.5rem 0.85rem;
+  border: 2px solid var(--spectrum);
+  border-radius: 0.4rem;
+  color: var(--spectrum);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-stretch: 87.5%;
+  font-weight: 700;
+  line-height: 1.35;
+  transform: rotate(-1.2deg);
+}
+
+.stamps li:nth-child(2) {
+  transform: rotate(0.8deg);
+}
+
+.stamps li:nth-child(3) {
+  transform: rotate(-0.5deg);
+}
+
+@media (min-width: 60rem) {
+  .step {
+    grid-template-areas: 'level sources tag';
+    grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    padding-block: 1.05rem;
+  }
+}
