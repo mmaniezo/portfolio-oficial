@@ -1,0 +1,70 @@
+.contact {
+  min-height: 80svh;
+  display: grid;
+  align-content: end;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--gutter) var(--space-md);
+}
+
+.lede {
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  color: var(--graphite);
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+
+/* A linha toda (largura cheia) recebe o mouse; só a palavra muda. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 var(--space-md);
+  padding-block: 0.15em 0.05em;
+  border-top: 1px solid var(--rule);
+}
+
+.label {
+  font-size: clamp(2.75rem, 11vw, 9.5rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transition:
+    font-stretch 0.45s cubic-bezier(0.2, 0.7, 0.1, 1),
+    color 0.2s ease;
+}
+
+.detail {
+  font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
+  color: var(--graphite);
+  overflow-wrap: anywhere;
+}
+
+.row:hover .label,
+.row:focus-visible .label {
+  font-stretch: 62%;
+  color: var(--signal);
+}
+
+.row:hover .detail,
+.row:focus-visible .detail {
+  color: var(--ink);
+}
+
+.fineprint {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+  color: var(--graphite);
+}
+
+@media (max-width: 40rem) {
+  .row {
+    padding-bottom: var(--space-sm);
+  }
+}
