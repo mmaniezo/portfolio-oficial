@@ -143,3 +143,22 @@
     gap: 0.15rem;
   }
 }
+
+/* O pitch de protótipo, embaixo da ficha e do que roda por baixo. */
+.filme {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.875rem;
+  max-width: 60rem;
+  margin: clamp(1.5rem, 4vw, 3rem) 0 0;
+  --video-accent: var(--pino);
+  --video-on-accent: var(--marinho);
+  --video-radius: 1rem;
+}
+
+.filmeLegenda {
+  max-width: 40rem;
+  color: var(--marinho-2);
+  line-height: 1.6;
+  text-wrap: pretty;
+}

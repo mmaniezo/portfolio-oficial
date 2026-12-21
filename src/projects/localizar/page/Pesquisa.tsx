@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import VideoYoutube from '../../../components/project/VideoYoutube'
 import { ARTIGO } from '../data/artigo'
 import l from './layout.module.css'
 import s from './Pesquisa.module.css'
@@ -70,6 +71,16 @@ export default function Pesquisa() {
           ))}
         </ul>
       </div>
+
+      {/* O pitch de protótipo da IC: o LocalizAR numa maquete em RA e numa cidade em RV. */}
+      <figure className={s.filme}>
+        <VideoYoutube id="jjSfKoGDOYM" title="IC Pitch - Protótipo" duration="2 min 44 s" />
+        <figcaption className={s.filmeLegenda}>
+          No pitch de protótipo da Iniciação Científica, a ideia aparece em dois formatos: uma
+          maquete 3D de um mercado em realidade aumentada e uma cidade em realidade virtual, com
+          pontos como bombeiros, cafés e mercados.
+        </figcaption>
+      </figure>
     </section>
   )
 }
