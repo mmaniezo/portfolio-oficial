@@ -252,3 +252,34 @@
     --step-phone: min(15rem, 36vw, max(11rem, calc((100svh - 3rem) * 0.462)));
   }
 }
+
+/* O vídeo da demonstração, depois dos passos: largo, com a legenda embaixo. */
+.film {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1rem;
+  max-width: 64rem;
+  margin: clamp(4rem, 10vw, 7rem) 0 0;
+  --video-accent: var(--aqua);
+  --video-on-accent: var(--lab-950);
+  --video-radius: 1rem;
+}
+
+.filmCaption {
+  max-width: 40rem;
+  color: var(--on-dark-muted);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.filmCaption a {
+  color: var(--on-dark);
+  text-decoration-line: underline;
+  text-decoration-color: var(--aqua);
+  text-underline-offset: 0.2em;
+}
+
+.filmCaption a:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 2px;
+}

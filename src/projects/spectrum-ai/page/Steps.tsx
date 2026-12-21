@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import Phone from '../../../components/project/Phone'
+import VideoYoutube from '../../../components/project/VideoYoutube'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import search from '../assets/page/search.webp'
 import categories from '../assets/page/categories.webp'
@@ -208,6 +209,24 @@ export default function Steps() {
             </div>
           </div>
         </div>
+
+        {/* O fluxo inteiro rodando no celular, do login à exportação. */}
+        <figure className={styles.film}>
+          <VideoYoutube
+            id="WdIxLdxii3I"
+            title="Spectrum AI - Challenge 2026"
+            duration="5 min 52 s"
+          />
+          <figcaption className={styles.filmCaption}>
+            A demonstração do Challenge, no celular: a busca, a ficha preenchida campo a campo com
+            as tags de origem, a exportação e o comparador. O{' '}
+            <a href="https://www.youtube.com/watch?v=2AXcyJUXbf4" target="_blank" rel="noreferrer">
+              pitch do projeto
+              <span className={shared.srOnly}> (abre em nova aba)</span>
+            </a>{' '}
+            conta o problema em três minutos.
+          </figcaption>
+        </figure>
       </div>
     </section>
   )
