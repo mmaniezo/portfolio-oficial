@@ -2,6 +2,8 @@
 
 Portfólio de apresentação de Rafael Maniezo, estudante de Engenharia de Software na FIAP. Poucas palavras e muito visual: cada projeto tem uma página própria, nas cores e fontes do projeto original.
 
+**Site:** [portfolio-oficial-one.vercel.app](https://portfolio-oficial-one.vercel.app)
+
 ## Projetos
 
 | Ano  | Projeto     | Tipo                      | Em uma frase                                               |
